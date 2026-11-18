@@ -1,0 +1,23 @@
+{
+  "records": 50000,
+  "file_bytes": 11378725,
+  "load_seconds": 0.6482,
+  "redraw_cycles": 20,
+  "redraw_seconds": 2.9932,
+  "peak_process_rss_bytes": 72790016,
+  "process_rss_budget": 402653184,
+  "canvas_items": {
+    "dist": 912,
+    "temp": 788
+  },
+  "physical_ports_opened": false,
+  "renderer": "Tk/Xvfb software",
+  "validation_scope": "CPU-only software display, 19 dashboard tests including real full-profile ELF; no physical hardware",
+  "combined_cgroup_peak_bytes_at_benchmark": 106668032,
+  "limits": {
+    "cpu_quota_us": 100000,
+    "cpu_period_us": 100000,
+    "memory_bytes": 1610612736,
+    "swap_bytes": 0
+  }
+}

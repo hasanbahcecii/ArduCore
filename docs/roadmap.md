@@ -48,6 +48,17 @@ firmware; the banner remains v0.8. Real hardware coverage remains separate.
 
 See memory.md and bench-assistant.md. No physical device was accessed.
 
+## Offline telemetry analysis: implemented
+
+- Local Tk desktop panel with a clearly marked synthetic demo.
+- Bounded JSONL import, profile/state/alarm filters, summaries and plots.
+- Clock-driven replay, seek, speed control, exclusive-create CSV/JSONL exports.
+- Explicit local simavr connection, simulated commands and stream capture.
+- Software-display GUI, actual-ELF integration and 50000-record regression checks.
+
+See telemetry-studio.md. No physical serial access is implemented by this panel;
+simulated/replayed observations do not establish electrical behavior.
+
 ## Next: deferred hardware validation
 
 Execute docs/bench-testing.md only in a later hardware session. Confirm PWM
@@ -59,5 +70,5 @@ Separate tests do not replace a final all-components system test.
 
 Select an STM32 board before assigning pins/timers and implementing HAL adapters.
 Retain portable state/protocol tests and document any wire compatibility change.
-Joystick/IR manual commands, LCD, stepper, LDR and a host tool are optional future
+Joystick/IR manual commands, LCD, stepper, LDR are optional future
 features; no placeholder implementations or implied hardware support are added.

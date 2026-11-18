@@ -62,7 +62,7 @@ jobs:
       - name: Install headless simulation prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y libelf-dev
+          sudo apt-get install -y libelf-dev python3-tk xvfb
           python -m pip install -r tools/host/requirements.txt
           arduino-cli core update-index
           arduino-cli core install arduino:avr@1.8.6
@@ -81,6 +81,9 @@ jobs:
         run: |
           python tests/simulation/profile_matrix.py --runner "$ARDUCORE_SIM_RUNNER" --elf-dir "$ARDUCORE_SIM_ELF_DIR" --report "$RUNNER_TEMP/profile-matrix.json"
           python tests/simulation/bench_matrix.py --runner "$ARDUCORE_SIM_RUNNER" --elf-dir "$ARDUCORE_SIM_ELF_DIR" --report-dir "$RUNNER_TEMP/bench-results"
+      - name: Test desktop replay and virtual-device panel without GPU
+        run: |
+          /usr/bin/python3 tests/dashboard/run_software_display.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --report "$RUNNER_TEMP/dashboard-performance.json"
       - name: Short deterministic stress check
         run: |
           python tests/simulation/soak.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --minutes 1 --report "$RUNNER_TEMP/soak.json"
@@ -88,6 +91,7 @@ jobs:
         with:
           name: simulator-soak
           path: |
+            ${{ runner.temp }}/dashboard-performance.json
             ${{ runner.temp }}/soak.json
             ${{ runner.temp }}/profile-matrix.json
             ${{ runner.temp }}/bench-results

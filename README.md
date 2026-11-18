@@ -139,3 +139,17 @@ All six profile ELF images now have instruction-level scenario coverage, with
 [observed SRAM/stack results](docs/memory.md) and a regression headroom budget.
 The [bench assistant](docs/bench-assistant.md) prepares component-by-component
 testing and records results; physical validation is still pending.
+
+## Local telemetry studio
+
+The [desktop panel](docs/telemetry-studio.md) opens recorded JSONL telemetry,
+filters profiles/states/alarms, plots readings, replays a timeline and exports
+CSV/JSONL. It also connects to the existing local AVR simulator and records its
+stream. The default demo is synthetic. No physical serial port is opened.
+
+```sh
+sudo apt-get install python3-tk
+python3 tools/host/dashboard.py --demo
+```
+
+The panel uses Tk software drawing, with no GPU framework or new pip dependency.
