@@ -14,7 +14,9 @@ spec.loader.exec_module(host)
 
 
 class Device:
-    def __init__(self, runner, elf):
+    def __init__(self, runner, elf, cancel=None):
+        self.cancel = cancel
+        self.check_cancelled()
         self.process = subprocess.Popen([str(runner), str(elf)], stdin=subprocess.PIPE,
                                         stdout=subprocess.PIPE, bufsize=0)
         self.pending = bytearray()
@@ -29,11 +31,20 @@ class Device:
             self.close()
             raise
 
+    def check_cancelled(self):
+        if self.cancel is not None and self.cancel.is_set():
+            raise InterruptedError("Simulator operation cancelled")
+
     def line(self, deadline):
         while b"\n" not in self.pending:
+            self.check_cancelled()
             remaining = deadline - time.monotonic()
-            if remaining <= 0 or not select.select([self.process.stdout], [], [], remaining)[0]:
+            if remaining <= 0:
                 raise TimeoutError("Simulator bridge did not respond")
+            # Poll cancellation during startup and stalled exchanges.
+            interval = min(remaining, 0.05) if self.cancel is not None else remaining
+            if not select.select([self.process.stdout], [], [], interval)[0]:
+                continue
             chunk = os.read(self.process.stdout.fileno(), 65536)
             if not chunk:
                 raise RuntimeError(f"Simulator exited: {self.process.poll()}")
@@ -43,6 +54,7 @@ class Device:
         return line.decode("ascii")
 
     def exchange(self, command):
+        self.check_cancelled()
         self.process.stdin.write(command.encode("ascii") + b"\n")
         self.process.stdin.flush()
         deadline = time.monotonic() + 30
@@ -86,6 +98,10 @@ class Device:
         return self.records[-1]
 
     def close(self):
+        if self.cancel is not None and self.cancel.is_set() and self.process.poll() is None:
+            # A stalled runner may never read quit; do not delay window closure.
+            self.process.kill()
+            self.process.wait(timeout=3)
         if self.process.poll() is None:
             try:
                 self.process.stdin.write(b"quit\n")

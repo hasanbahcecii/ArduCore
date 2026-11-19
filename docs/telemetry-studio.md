@@ -39,7 +39,10 @@ STATUS/IDLE/AUTO/ALARM/RESET controls appear only while connected; a sent comman
 is not an acknowledgement. There are no GUI sensor controls.
 
 Sanal Akisi Kaydet captures events. Sanali Durdur stops capture/source, leaving
-recent history for replay. Closing stops the simulator child.
+recent history for replay. Closing stops the simulator child, including when
+it is stalled before READY or while answering a command. Cancellation interrupts
+the pending operation and kills/reaps an unresponsive child. A user-requested
+stop is not displayed as a simulator error.
 
 ## Bounds
 
@@ -74,3 +77,7 @@ Local [performance evidence](evidence/telemetry-studio-performance.json) records
 50000 samples loaded in 0.65 s and 20 redraw cycles in 2.99 s on one CPU.
 Measured combined job peak was about 102 MiB, below the 1.5 GiB imposed limit.
 These are observations on that machine, not universal performance guarantees.
+
+Cancellation regression tests use deliberately stalled local child processes,
+including one that ignores SIGTERM. They verify thread shutdown and child reaping
+without opening a physical device.

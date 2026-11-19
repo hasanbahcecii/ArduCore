@@ -53,7 +53,7 @@ class VirtualDevice:
             def deliver(wire):
                 for kind, data in decoder.feed(wire):
                     self.publish(kind, data)
-            with module.Device(self.runner, self.elf) as device:
+            with module.Device(self.runner, self.elf, cancel=self.stop_event) as device:
                 self.publish("connected", {"source": "simavr", "elf": self.elf.name})
                 while not self.stop_event.is_set():
                     started = time.monotonic()
@@ -68,7 +68,8 @@ class VirtualDevice:
                     device.raw.clear()
                     self.stop_event.wait(max(0.0, 0.1 - (time.monotonic() - started)))
         except Exception as exc:
-            self.publish("error", str(exc))
+            if not self.stop_event.is_set():
+                self.publish("error", str(exc))
         finally:
             self.publish("disconnected", {})
 
