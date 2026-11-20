@@ -73,6 +73,12 @@ jobs:
           done
           tools/simulation/setup_simavr.sh "$RUNNER_TEMP/simavr"
           tools/simulation/build_runner.sh "$RUNNER_TEMP/simavr" "$ARDUCORE_SIM_RUNNER"
+      - name: Prepare and verify the one-command virtual workspace
+        run: |
+          mkdir -p "$RUNNER_TEMP/studio-cache"
+          git clone --local "$RUNNER_TEMP/simavr" "$RUNNER_TEMP/studio-cache/simavr"
+          /usr/bin/python3 tools/studio.py --virtual --prepare --no-launch --cache "$RUNNER_TEMP/studio-cache"
+          /usr/bin/python3 tools/studio.py --virtual --check --cache "$RUNNER_TEMP/studio-cache"
       - name: Test actual AVR instructions and virtual serial end-to-end
         run: |
           python -m unittest discover -s tests/simulation -v

@@ -21,6 +21,57 @@ ELF = os.environ.get("ARDUCORE_SIM_ELF")
 
 @unittest.skipUnless(Dashboard and RUNNER and ELF and os.environ.get("DISPLAY"), "Requires Tk display and explicit simulator paths")
 class VirtualGuiTests(unittest.TestCase):
+    def test_sensor_presets_alarm_fault_restore_and_explicit_reset(self):
+        root = tk.Tk()
+        root.withdraw()
+        app = Dashboard(root)
+        errors = []
+        root.report_callback_exception = lambda *args: errors.append(args)
+        def wait_for(condition, timeout=8):
+            until = time.monotonic() + timeout
+            while time.monotonic() < until:
+                root.update()
+                if condition():
+                    return
+                time.sleep(0.02)
+            self.fail("Scenario did not produce expected telemetry")
+        def apply(name):
+            label = next(label for label, key in app.scenario_choices.items() if key == name)
+            app.scenario.set(label)
+            self.assertTrue(app.apply_virtual_scenario())
+        def state(expected):
+            wait_for(lambda: app.session.records and app.session.records[-1].data["state"] == expected)
+        try:
+            app.start_virtual(RUNNER, ELF)
+            wait_for(lambda: app.virtual.profile == 0 and bool(app.scenario_choices))
+            state(1)
+            apply("near")
+            state(3)
+            apply("normal")
+            state(1)
+            apply("hot")
+            state(3)
+            apply("normal")
+            state(1)
+            for failure, key in (("distance_loss", "dist"), ("temperature_loss", "temp")):
+                apply(failure)
+                state(4)
+                wait_for(lambda: app.session.records[-1].data[key] == -1)
+                apply("normal")
+                wait_for(lambda: app.session.records[-1].data["dist"] > 0 and
+                                  app.session.records[-1].data["temp"] > 0)
+                # Restoring inputs alone cannot release latched FAULT.
+                until = time.monotonic() + 0.7
+                while time.monotonic() < until:
+                    root.update()
+                    time.sleep(0.02)
+                self.assertEqual(app.session.records[-1].data["state"], 4)
+                self.assertTrue(app.send_virtual(255))
+                state(1)
+        finally:
+            app.close()
+        self.assertEqual(errors, [])
+
     def test_stream_command_capture_replay_and_shutdown(self):
         root = tk.Tk()
         root.withdraw()

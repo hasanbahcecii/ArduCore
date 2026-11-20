@@ -8,6 +8,7 @@ import threading
 import time
 
 import arducore_host as host
+from virtual_scenarios import scenario
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,6 +21,7 @@ class VirtualDevice:
         self.stop_event = threading.Event()
         self.thread = None
         self.dropped = 0
+        self.profile = None
 
     def start(self):
         if self.thread is not None:
@@ -44,6 +46,15 @@ class VirtualDevice:
         except queue.Full as exc:
             raise RuntimeError("Virtual command queue is full") from exc
 
+    def apply_scenario(self, name):
+        scenario(name, self.profile)
+        if self.thread is None or not self.thread.is_alive() or self.stop_event.is_set():
+            raise RuntimeError("Virtual device is not running")
+        try:
+            self.commands.put_nowait(("scenario", name))
+        except queue.Full as exc:
+            raise RuntimeError("Virtual command queue is full") from exc
+
     def run(self):
         spec = importlib.util.spec_from_file_location("panel_virtual_bridge", ROOT / "tests/simulation/bridge.py")
         module = importlib.util.module_from_spec(spec)
@@ -52,6 +63,8 @@ class VirtualDevice:
             decoder = module.host.LineDecoder()
             def deliver(wire):
                 for kind, data in decoder.feed(wire):
+                    if kind == "telemetry":
+                        self.profile = data.get("profile")
                     self.publish(kind, data)
             with module.Device(self.runner, self.elf, cancel=self.stop_event) as device:
                 self.publish("connected", {"source": "simavr", "elf": self.elf.name})
@@ -59,8 +72,16 @@ class VirtualDevice:
                     started = time.monotonic()
                     try:
                         command, data = self.commands.get_nowait()
-                        deliver(device.command(command, data))
-                        self.publish("sent", {"command": command, "data": data, "acknowledged": False})
+                        if command == "scenario":
+                            value = scenario(data, self.profile)
+                            deliver(device.exchange("echo " + str(value.echo_us))[0])
+                            deliver(device.exchange("temp " + str(value.temperature_mv))[0])
+                            self.publish("scenario", {"name": data, "echo_us": value.echo_us,
+                                                       "temperature_mv": value.temperature_mv,
+                                                       "source": "simavr", "reset_sent": False})
+                        else:
+                            deliver(device.command(command, data))
+                            self.publish("sent", {"command": command, "data": data, "acknowledged": False})
                     except queue.Empty:
                         pass
                     deliver(device.run(0.1))

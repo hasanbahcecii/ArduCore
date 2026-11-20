@@ -11,6 +11,8 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import session_log as logs
 from dashboard_source import VirtualDevice, EventRecorder
+from virtual_scenarios import available
+from validation_reports import show_report
 
 BG = "#0b1220"
 PANEL = "#131e30"
@@ -45,8 +47,8 @@ class Dashboard:
         self.plot_id = None
         self.live_clock = None
         self.root.title("ArduCore | Telemetry Studio")
-        self.root.geometry("1280x890")
-        self.root.minsize(1000, 760)
+        self.root.geometry("1280x940")
+        self.root.minsize(1000, 820)
         self.root.configure(bg=BG)
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.style()
@@ -93,6 +95,7 @@ class Dashboard:
         self.button(header, "Demo", self.show_demo).pack(side="right", padx=8)
         self.virtual_button = self.button(header, "Sanal Cihaz", self.choose_virtual)
         self.virtual_button.pack(side="right")
+        self.button(header, "Test Raporu", self.show_validation).pack(side="right", padx=8)
         main = tk.Frame(self.root, bg=BG, padx=24, pady=16)
         main.pack(fill="both", expand=True)
         intro = tk.Frame(main, bg=BG)
@@ -129,6 +132,7 @@ class Dashboard:
             self.card_details[key] = self.label(frame, "", 9, MUTED)
             self.card_details[key].pack(anchor="w")
         middle = tk.Frame(main, bg=BG)
+        self.middle = middle
         middle.pack(fill="both", expand=True)
         middle.columnconfigure(0, weight=1)
         middle.columnconfigure(1, weight=0, minsize=278)
@@ -140,7 +144,7 @@ class Dashboard:
         graphs.columnconfigure(0, weight=1)
         self.graphs = {}
         for row, key in enumerate(("dist", "temp")):
-            canvas = tk.Canvas(graphs, bg=PANEL, highlightthickness=0, height=177)
+            canvas = tk.Canvas(graphs, bg=PANEL, highlightthickness=0, height=145)
             canvas.grid(row=row, column=0, sticky="nsew", pady=(0, 12 if row == 0 else 0))
             canvas.bind("<Configure>", lambda _event: self.schedule_plot())
             canvas.bind("<Button-1>", self.graph_seek)
@@ -156,7 +160,8 @@ class Dashboard:
         self.summary_label = self.label(side, "", 9, MUTED, justify="left", wraplength=245)
         self.summary_label.pack(anchor="w", pady=(14, 0))
         player = tk.Frame(main, bg=PANEL, padx=16, pady=11)
-        player.pack(fill="x", pady=(14, 0))
+        self.player_frame = player
+        player.pack(fill="x", pady=(14, 0), side="bottom", before=middle)
         timeline = tk.Frame(player, bg=PANEL)
         timeline.pack(fill="x")
         self.position_label = self.label(timeline, "00:00:00", 10, TEXT, True)
@@ -182,13 +187,26 @@ class Dashboard:
         self.record_button = self.button(controls, "Sanal Ak\u0131\u015f\u0131 Kaydet", self.toggle_record)
         self.record_button.pack(side="right")
         self.virtual_controls = tk.Frame(main, bg=BG)
+        command_row = tk.Frame(self.virtual_controls, bg=BG)
+        command_row.pack(fill="x")
         self.command_buttons = []
         for title, command, data in (("STATUS", 3, 0), ("IDLE", 1, 0), ("AUTO", 1, 1), ("ALARM", 1, 3), ("RESET", 255, 0)):
-            button = self.button(self.virtual_controls, title, lambda c=command, d=data: self.send_virtual(c, d))
+            button = self.button(command_row, title, lambda c=command, d=data: self.send_virtual(c, d))
             button.pack(side="left", padx=(0, 8))
             self.command_buttons.append(button)
+        scenario_row = tk.Frame(self.virtual_controls, bg=BG)
+        scenario_row.pack(fill="x", pady=(8, 0))
+        self.label(scenario_row, "Sanal sensor girdileri:", 10, MUTED).pack(side="left")
+        self.scenario = tk.StringVar()
+        self.scenario_box = self.combo(scenario_row, self.scenario, (), 32, lambda: None)
+        self.scenario_box.pack(side="left", padx=10)
+        self.scenario_button = self.button(scenario_row, "Uygula", self.apply_virtual_scenario)
+        self.scenario_button.pack(side="left")
+        self.scenario_note = self.label(scenario_row, "RESET otomatik gonderilmez", 9, AMBER)
+        self.scenario_note.pack(side="left", padx=12)
+        self.scenario_choices = {}
         footer = tk.Frame(self.root, bg=BG, padx=24, pady=8)
-        footer.pack(fill="x")
+        footer.pack(fill="x", side="bottom", before=main)
         self.label(footer, "ARDUCORE v0.8  /  Kay\u0131t ve sanal cihaz \u00e7al\u0131\u015fma alan\u0131", 8, MUTED).pack(side="left")
         self.label(footer, "Fiziksel test: yap\u0131lmad\u0131", 8, AMBER).pack(side="right")
         self.plot_pending = False
@@ -279,7 +297,7 @@ class Dashboard:
             return
         for key, canvas in self.graphs.items():
             canvas.delete("all")
-            width, height = max(200, canvas.winfo_width()), max(130, canvas.winfo_height())
+            width, height = max(200, canvas.winfo_width()), max(100, canvas.winfo_height())
             left, right, top, bottom = 53, width - 18, 43, height - 27
             color = TEAL if key == "dist" else AMBER
             title = "Mesafe / HC-SR04" if key == "dist" else "S\u0131cakl\u0131k / LM35"
@@ -323,7 +341,7 @@ class Dashboard:
 
     def update_cursor(self):
         for canvas in self.graphs.values():
-            width, height = max(200, canvas.winfo_width()), max(130, canvas.winfo_height())
+            width, height = max(200, canvas.winfo_width()), max(100, canvas.winfo_height())
             x = 53 + self.player.position / max(0.001, self.session.duration) * (width - 71)
             canvas.coords("cursor", x, 43, x, height - 27)
 
@@ -455,6 +473,34 @@ class Dashboard:
             except (OSError, ValueError) as exc:
                 messagebox.showerror("D\u0131\u015fa aktarma", str(exc))
 
+    def show_validation(self):
+        try:
+            return show_report(self.root)
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("Test raporu", str(exc))
+            return None
+
+    def update_scenarios(self):
+        choices = available(self.virtual.profile) if self.virtual else {}
+        self.scenario_choices = {value.label: name for name, value in choices.items()}
+        labels = tuple(self.scenario_choices)
+        self.scenario_box.configure(values=labels, state="readonly" if labels else "disabled")
+        self.scenario_button.configure(state="normal" if labels else "disabled")
+        if self.scenario.get() not in self.scenario_choices:
+            self.scenario.set(labels[0] if labels else "Bu profilde aktif sensor yok / veri bekleniyor")
+
+    def apply_virtual_scenario(self):
+        if not self.virtual:
+            return False
+        try:
+            name = self.scenario_choices.get(self.scenario.get())
+            self.virtual.apply_scenario(name)
+            self.status.configure(text="Sanal girdi kuyrukta; telemetriyi izleyin", fg=MUTED)
+            return True
+        except (ValueError, RuntimeError) as exc:
+            self.status.configure(text=str(exc), fg=RED)
+            return False
+
     def choose_virtual(self):
         if self.loading:
             return
@@ -478,13 +524,15 @@ class Dashboard:
             device = VirtualDevice(runner, elf)
             device.start()
             self.virtual = device
+            self.root.minsize(1000, 900)
+            self.update_scenarios()
             self.virtual_button.configure(text="Sanal\u0131 Durdur")
             self.speed_box.configure(state="disabled")
             self.rewind_button.configure(state="disabled")
             self.step_button.configure(state="disabled")
             self.scale.configure(state="disabled")
             self.source_badge.configure(text="SIMAVR / SANAL C\u0130HAZ", fg=TEAL)
-            self.virtual_controls.pack(fill="x", pady=(10, 0))
+            self.virtual_controls.pack(fill="x", pady=(10, 0), side="bottom", before=self.player_frame)
             self.record_button.configure(state="normal")
             self.status.configure(text="Sanal cihaz ba\u015flat\u0131l\u0131yor...", fg=MUTED)
             self.update_position()
@@ -499,6 +547,8 @@ class Dashboard:
             if not device.join(3):
                 self.status.configure(text="Sanal cihaz kapanmay\u0131 bekliyor", fg=AMBER)
             self.virtual = None
+            self.root.minsize(1000, 820)
+            self.update_scenarios()
             self.virtual_button.configure(text="Sanal Cihaz")
             self.speed_box.configure(state="readonly")
             self.rewind_button.configure(state="normal")
@@ -555,6 +605,7 @@ class Dashboard:
     def ingest_virtual(self):
         changed = False
         device = self.virtual
+        self.update_scenarios()
         self.session.queue_drops = device.dropped
         for kind, data in device.poll():
             if self.recorder:
@@ -572,6 +623,8 @@ class Dashboard:
                 if len(self.session.records) > 3600:
                     del self.session.records[:-3600]
                 changed = True
+            elif kind == "scenario":
+                self.status.configure(text="Sanal girdiler uygulandi; FAULT icin RESET gerekebilir", fg=AMBER)
             elif kind == "invalid":
                 self.session.invalid_lines += 1
                 self.status.configure(text="Ge\u00e7ersiz sanal veri atland\u0131", fg=AMBER)

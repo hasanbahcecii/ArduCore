@@ -149,7 +149,18 @@ stream. The default demo is synthetic. No physical serial port is opened.
 
 ```sh
 sudo apt-get install python3-tk
-python3 tools/host/dashboard.py --demo
+/usr/bin/python3 tools/studio.py --demo
 ```
 
 The panel uses Tk software drawing, with no GPU framework or new pip dependency.
+
+The same entry point opens recordings with `--file session.jsonl`. For a live
+virtual device, run `--virtual --prepare` once after installing the pinned build
+prerequisites, then use `--virtual`. Source/artifact hashes prevent stale cached
+images from being silently reused. Preparation builds with one job and never
+uploads firmware. See the desktop guide for optional `--profile` and `--cache`.
+
+The live panel now offers profile-aware sensor input presets (normal, near, hot,
+distance loss, invalid temperature). Restoring inputs never sends RESET.
+Test Raporu displays six-profile stack/SRAM observations as archived software
+evidence, with an explicit physical-validation boundary.

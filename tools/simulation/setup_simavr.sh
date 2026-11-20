@@ -15,4 +15,4 @@ if ! command -v pkg-config >/dev/null || ! pkg-config --exists libelf; then
   echo "Install build prerequisites first: make, gcc, pkg-config, libelf-dev" >&2
   exit 2
 fi
-make -C "$1/simavr" -j2 CC="${CC:-/usr/bin/cc}"
+make -C "$1/simavr" -j"${ARDUCORE_BUILD_JOBS:-1}" CC="${CC:-/usr/bin/cc}"

@@ -40,6 +40,29 @@ class GuiTests(unittest.TestCase):
             time.sleep(0.01)
         self.fail("GUI did not reach expected state")
 
+    def test_live_controls_fit_minimum_window(self):
+        self.root.deiconify()
+        self.root.geometry("1000x900")
+        self.app.virtual_controls.pack(fill="x", side="bottom", before=self.app.player_frame, pady=(10, 0))
+        self.root.update_idletasks()
+        height = self.root.winfo_height()
+        for widget in (self.app.scenario_button, self.app.play_button, self.app.record_button,
+                       self.app.graphs["dist"], self.app.graphs["temp"]):
+            bottom = widget.winfo_rooty() - self.root.winfo_rooty() + widget.winfo_height()
+            self.assertLessEqual(bottom, height)
+        self.assertGreaterEqual(self.app.graphs["temp"].winfo_height(), 100)
+
+    def test_report_window_is_read_only_and_scenario_controls_need_live_source(self):
+        window = self.app.show_validation()
+        self.assertTrue(window.winfo_exists())
+        from tkinter import ttk
+        tables = [child for child in window.winfo_children() if isinstance(child, ttk.Treeview)]
+        self.assertEqual(len(tables[0].get_children()), 6)
+        window.destroy()
+        self.app.update_scenarios()
+        self.assertEqual(str(self.app.scenario_button["state"]), "disabled")
+        self.assertFalse(self.app.apply_virtual_scenario())
+
     def test_filter_seek_and_invalid_measurement(self):
         self.app.player.seek(115)
         self.app.update_position()

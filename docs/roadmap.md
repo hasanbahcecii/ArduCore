@@ -51,6 +51,8 @@ See memory.md and bench-assistant.md. No physical device was accessed.
 ## Offline telemetry analysis: implemented
 
 - Local Tk desktop panel with a clearly marked synthetic demo.
+- One-command demo/recording/virtual launcher with explicit preparation and artifact hashes.
+- Profile-aware virtual sensor presets, no implicit firmware reset, and a read-only report viewer.
 - Bounded JSONL import, profile/state/alarm filters, summaries and plots.
 - Clock-driven replay, seek, speed control, exclusive-create CSV/JSONL exports.
 - Explicit local simavr connection, simulated commands and stream capture.

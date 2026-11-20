@@ -7,8 +7,8 @@ physical serial port. Firmware/protocol remain v0.8.
 
 ```sh
 sudo apt-get install python3-tk
-/usr/bin/python3 tools/host/dashboard.py --demo
-/usr/bin/python3 tools/host/dashboard.py --file session.jsonl
+/usr/bin/python3 tools/studio.py --demo
+/usr/bin/python3 tools/studio.py --file session.jsonl
 ```
 
 A desktop display is required. No GPU framework or new pip dependency is needed.
@@ -36,7 +36,18 @@ Build the runner and ELF following [simulation.md](simulation.md), then select
 both through Sanal Cihaz or supply --runner and --elf to dashboard.py.
 Only execute a trusted locally built runner. Transport is pipes. Virtual
 STATUS/IDLE/AUTO/ALARM/RESET controls appear only while connected; a sent command
-is not an acknowledgement. There are no GUI sensor controls.
+is not an acknowledgement. After the first telemetry sample, the panel enables
+sensor scenarios supported by that profile. Full offers normal inputs, near
+obstacle (~14 cm), hot (~45 C), missing distance echo and invalid temperature
+(0 V). Distance/temperature profiles expose only relevant choices. UART/buzzer/
+servo have no active sensors, so the selector stays disabled.
+
+Uygula queues both virtual inputs and records a scenario event if capture is
+active. Watch later telemetry for the outcome; applying inputs is not a firmware
+acknowledgement. These presets do not change mode or send RESET. After a sensor
+fault, choose normal inputs, wait for continuously healthy readings, and send
+RESET explicitly to release the firmware's latched FAULT. Restoring values
+alone must leave FAULT active. No recorded scenario is executed on replay.
 
 Sanal Akisi Kaydet captures events. Sanali Durdur stops capture/source, leaving
 recent history for replay. Closing stops the simulator child, including when
@@ -81,3 +92,48 @@ These are observations on that machine, not universal performance guarantees.
 Cancellation regression tests use deliberately stalled local child processes,
 including one that ignores SIGTERM. They verify thread shutdown and child reaping
 without opening a physical device.
+
+
+## One-command virtual workspace
+
+Use Python 3.10 or newer. Demo/replay need only Tk. Virtual preparation also
+requires Arduino CLI 1.5.1, AVR Core 1.8.6, git, make, cc, pkg-config and libelf-dev.
+Install missing prerequisites once; the launcher does not install system packages
+or upload firmware.
+
+    sudo apt-get install python3-tk build-essential git pkg-config libelf-dev
+    arduino-cli core update-index
+    arduino-cli core install arduino:avr@1.8.6
+    /usr/bin/python3 tools/studio.py --virtual --prepare
+    /usr/bin/python3 tools/studio.py --virtual
+
+The explicit --prepare step may fetch pinned simavr source and builds the runner
+and selected ELF with one build job. Its default servo bounds are 1000..2000 us.
+Ordinary demo, replay, --check and prepared --virtual launches do not fetch/build.
+Source fingerprints plus runner/ELF SHA-256 checks reject stale/tampered cache
+files. A failed build invalidates its manifest. Re-run --prepare after firmware
+or simulator source changes; cached binaries are trusted local executable files.
+
+    /usr/bin/python3 tools/studio.py --virtual --profile distance --prepare --no-launch
+    /usr/bin/python3 tools/studio.py --virtual --profile distance
+    /usr/bin/python3 tools/studio.py --virtual --check
+
+Default cache: $XDG_CACHE_HOME/arducore/studio, or ~/.cache/arducore/studio.
+Use --cache /path consistently to change it. --cli-config /path/arduino-cli.yaml
+selects an existing Arduino CLI configuration during preparation. --check checks
+Tk importability and artifact readiness, not whether a desktop display is open.
+--no-launch prepares/checks without opening a window. No port discovery occurs.
+
+## Recorded validation report
+
+Test Raporu opens the repository's archived six-profile instruction/stack report.
+It shows checkpoint counts, static SRAM, observed stack and minimum observed gap,
+the gap budget, artifact hashes and source filename. A gap below the report's
+budget is marked red. Baska rapor ac accepts the same report schema, including a
+downloaded profile-matrix.json from CI artifacts. Files are read-only, bounded
+to 1 MiB and validated before replacing the current table.
+
+This is recorded software evidence, not a live CI status check or proof that
+the currently selected ELF matches the report. Compare full hashes in the JSON
+when tying evidence to a build. Observed stack use is not an exhaustive bound;
+physical tests remain deferred.
