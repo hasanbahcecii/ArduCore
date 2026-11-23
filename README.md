@@ -164,3 +164,8 @@ The live panel now offers profile-aware sensor input presets (normal, near, hot,
 distance loss, invalid temperature). Restoring inputs never sends RESET.
 Test Raporu displays six-profile stack/SRAM observations as archived software
 evidence, with an explicit physical-validation boundary.
+
+The full-profile live panel also has Oto Test: a fresh virtual MCU runs eleven
+sensor/alarm/fault/recovery checks, displays per-step comparisons and saves a
+unique JSON report plus replayable telemetry. Stop/cancel and incomplete evidence
+remain distinct from a pass. See the desktop guide for output paths and limits.

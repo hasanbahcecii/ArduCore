@@ -137,3 +137,41 @@ This is recorded software evidence, not a live CI status check or proof that
 the currently selected ELF matches the report. Compare full hashes in the JSON
 when tying evidence to a build. Observed stack use is not an exhaustive bound;
 physical tests remain deferred.
+
+
+## Automatic full-profile virtual test
+
+Connect a prepared full-profile simulator and click Oto Test. No folder dialog is
+needed. The tool starts a fresh virtual MCU session, locks manual commands/input
+controls and captures its own telemetry. Stop any manual capture first; it is
+never silently interrupted. This test does include explicit firmware RESET
+commands, unlike the ordinary input presets.
+
+Eleven observed steps cover normal inputs, near obstacle, clearing the alarm,
+high temperature, cooling, missing distance echo, input restoration with FAULT
+still latched, explicit RESET, invalid temperature, restoration with FAULT still
+latched, and another explicit RESET. Each step waits for its transport marker,
+then fresh matching telemetry (at least two samples). FAULT restoration checks
+hold healthy inputs with FAULT still active before the reset step.
+
+The progress window shows expected/observed state and measurements, per-step
+results and the destination. Selecting a row shows its full expected conditions
+and observed payload. Each run creates a unique directory under
+$XDG_STATE_HOME/arducore/virtual-tests, or ~/.local/state/arducore/virtual-tests:
+
+- report.json: status, reason, per-step evidence, UTC start/end, runner/ELF SHA-256,
+  queue-drop count and an explicit hardware_verified=false boundary.
+- telemetry.jsonl: the existing replay-compatible host format, including input,
+  reset-transmission and automatic-step events. Replay never executes these.
+
+Running/incomplete, passed, failed and cancelled are distinct statuses. An
+eight-second startup/step deadline, invalid/disconnected source, dropped events
+or storage failure cannot yield a pass. Timing failures can reflect a heavily
+loaded host; they do not establish a physical firmware defect. Captures retain
+the existing 64 MiB cap. A process crash can leave an incomplete report.
+
+Testi Durdur or closing the progress window during a run cancels it, saves partial
+results and stops its virtual child/queued actions. Closing the main window does
+the same. After a successful run, the fresh simulator remains available in AUTO
+for manual exploration. Automatic runs are currently limited to the full profile.
+Physical sensors, actuators, electrical timing and wiring remain unverified.

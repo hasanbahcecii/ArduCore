@@ -89,6 +89,7 @@ jobs:
           python tests/simulation/bench_matrix.py --runner "$ARDUCORE_SIM_RUNNER" --elf-dir "$ARDUCORE_SIM_ELF_DIR" --report-dir "$RUNNER_TEMP/bench-results"
       - name: Test desktop replay and virtual-device panel without GPU
         run: |
+          export ARDUCORE_AUTOTEST_REPORT_DIR="$RUNNER_TEMP/automatic-tests"
           /usr/bin/python3 tests/dashboard/run_software_display.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --report "$RUNNER_TEMP/dashboard-performance.json"
       - name: Short deterministic stress check
         run: |
@@ -97,6 +98,7 @@ jobs:
         with:
           name: simulator-soak
           path: |
+            ${{ runner.temp }}/automatic-tests
             ${{ runner.temp }}/dashboard-performance.json
             ${{ runner.temp }}/soak.json
             ${{ runner.temp }}/profile-matrix.json

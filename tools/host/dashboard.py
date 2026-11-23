@@ -13,6 +13,8 @@ import session_log as logs
 from dashboard_source import VirtualDevice, EventRecorder
 from virtual_scenarios import available
 from validation_reports import show_report
+from automatic_test import AutomaticTest, DEFAULT_OUTPUT
+from automatic_panel import AutomaticPanel
 
 BG = "#0b1220"
 PANEL = "#131e30"
@@ -36,6 +38,9 @@ class Dashboard:
         self.closed = False
         self.virtual = None
         self.recorder = None
+        self.auto_run = None
+        self.auto_panel = None
+        self.auto_signature = None
         self.loader_cancel = threading.Event()
         self.loader_results = queue.Queue(maxsize=1)
         self.loading = False
@@ -194,6 +199,9 @@ class Dashboard:
             button = self.button(command_row, title, lambda c=command, d=data: self.send_virtual(c, d))
             button.pack(side="left", padx=(0, 8))
             self.command_buttons.append(button)
+        self.auto_button = self.button(command_row, "Oto Test", self.toggle_auto_test)
+        self.auto_button.pack(side="left", padx=12)
+        self.label(command_row, "Full / yeni sanal oturum", 9, MUTED).pack(side="left")
         scenario_row = tk.Frame(self.virtual_controls, bg=BG)
         scenario_row.pack(fill="x", pady=(8, 0))
         self.label(scenario_row, "Sanal sensor girdileri:", 10, MUTED).pack(side="left")
@@ -484,12 +492,20 @@ class Dashboard:
         choices = available(self.virtual.profile) if self.virtual else {}
         self.scenario_choices = {value.label: name for name, value in choices.items()}
         labels = tuple(self.scenario_choices)
-        self.scenario_box.configure(values=labels, state="readonly" if labels else "disabled")
-        self.scenario_button.configure(state="normal" if labels else "disabled")
+        active = self.auto_run is not None and self.auto_run.active
+        self.scenario_box.configure(values=labels, state="readonly" if labels and not active else "disabled")
+        self.scenario_button.configure(state="normal" if labels and not active else "disabled")
+        for button in self.command_buttons:
+            button.configure(state="disabled" if active else "normal")
+        self.auto_button.configure(text="Testi Durdur" if active else "Oto Test",
+                                   state="normal" if active or (self.virtual and self.virtual.profile == 0 and not self.recorder) else "disabled")
+        self.record_button.configure(state="normal" if self.virtual and not active else "disabled")
         if self.scenario.get() not in self.scenario_choices:
             self.scenario.set(labels[0] if labels else "Bu profilde aktif sensor yok / veri bekleniyor")
 
     def apply_virtual_scenario(self):
+        if self.auto_run and self.auto_run.active:
+            return False
         if not self.virtual:
             return False
         try:
@@ -500,6 +516,66 @@ class Dashboard:
         except (ValueError, RuntimeError) as exc:
             self.status.configure(text=str(exc), fg=RED)
             return False
+
+    def toggle_auto_test(self):
+        if self.auto_run and self.auto_run.active:
+            self.cancel_auto_test()
+            return
+        try:
+            DEFAULT_OUTPUT.mkdir(parents=True, exist_ok=True)
+            self.start_auto_test(DEFAULT_OUTPUT)
+        except (OSError, ValueError, RuntimeError) as exc:
+            messagebox.showerror("Otomatik test", str(exc))
+
+    def start_auto_test(self, directory):
+        if self.auto_run and self.auto_run.active:
+            raise RuntimeError("A virtual test is already running")
+        if not self.virtual or self.virtual.profile != 0:
+            raise ValueError("Automatic testing requires a connected full profile")
+        if self.recorder:
+            raise ValueError("Stop the manual capture before starting automatic testing")
+        runner, elf = self.virtual.runner, self.virtual.elf
+        if self.auto_panel and self.auto_panel.window.winfo_exists():
+            self.auto_panel.window.destroy()
+        self.start_virtual(runner, elf)  # A fresh MCU gives a reproducible baseline.
+        if not self.virtual:
+            raise RuntimeError("Could not restart the virtual device")
+        try:
+            self.auto_run = AutomaticTest(self.virtual, directory)
+            self.auto_panel = AutomaticPanel(self.root, self.auto_run, self.cancel_auto_test)
+        except (OSError, ValueError, RuntimeError):
+            self.stop_virtual()
+            raise
+        self.auto_signature = None
+        self.refresh_auto()
+        self.update_scenarios()
+        return self.auto_run
+
+    def cancel_auto_test(self):
+        if self.auto_run and self.auto_run.active:
+            self.auto_run.cancel()
+            self.stop_virtual()  # Do not leave queued test actions running after cancel.
+            self.refresh_auto()
+
+    def refresh_auto(self):
+        if not self.auto_run:
+            return
+        run = self.auto_run
+        run.tick()
+        if self.auto_panel:
+            self.auto_panel.render()
+        signature = (run.status, run.index, run.reason)
+        if signature != self.auto_signature:
+            self.auto_signature = signature
+            if run.active:
+                text = "Oto test %d/%d" % (max(0, run.index + 1), len(run.results))
+                color = AMBER
+            else:
+                passed = sum(item["status"] == "passed" for item in run.results)
+                text = "Oto test: %s (%d/%d)" % (run.status, passed, len(run.results))
+                color = TEAL if run.status == "passed" else RED
+            self.status.configure(text=text, fg=color)
+            self.update_scenarios()
 
     def choose_virtual(self):
         if self.loading:
@@ -540,6 +616,8 @@ class Dashboard:
             self.status.configure(text=str(exc), fg=RED)
 
     def stop_virtual(self):
+        if self.auto_run and self.auto_run.active:
+            self.auto_run.cancel()
         if self.virtual:
             self.stop_recording()
             device = self.virtual
@@ -560,6 +638,8 @@ class Dashboard:
             self.source_badge.configure(text="KAYIT / SIMAVR", fg=AMBER)
 
     def send_virtual(self, command, data=0):
+        if self.auto_run and self.auto_run.active:
+            return False
         if not self.virtual:
             self.status.configure(text="Komutlar yaln\u0131zca sanal cihazda kullan\u0131l\u0131r", fg=AMBER)
             return False
@@ -572,6 +652,8 @@ class Dashboard:
             return False
 
     def toggle_record(self):
+        if self.auto_run and self.auto_run.active:
+            return
         if self.recorder:
             self.stop_recording()
             return
@@ -608,6 +690,8 @@ class Dashboard:
         self.update_scenarios()
         self.session.queue_drops = device.dropped
         for kind, data in device.poll():
+            if self.auto_run and self.auto_run.active:
+                self.auto_run.feed(kind, data)
             if self.recorder:
                 try:
                     self.recorder.write(kind, data)
@@ -664,6 +748,7 @@ class Dashboard:
             self.ingest_virtual()
         else:
             self.player.tick()
+        self.refresh_auto()
         self.update_position()
         self.tick_id = self.root.after(100, self.tick)
 
