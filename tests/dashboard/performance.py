@@ -2,6 +2,7 @@
 import argparse
 import gc
 import json
+import os
 from pathlib import Path
 import resource
 import sys
@@ -19,6 +20,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if os.environ.get("ARDUCORE_SOFTWARE_DISPLAY") != "1":
+        parser.error("Use run_software_display.py; desktop display fallback is disabled")
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "large.jsonl"
         source = logs.demo_session(24999.5)

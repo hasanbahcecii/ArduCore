@@ -1,4 +1,4 @@
-"""Clock-driven full-profile virtual acceptance run, with bounded evidence."""
+"""Clock-driven profile-aware virtual acceptance run, with bounded evidence."""
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -11,20 +11,7 @@ from dashboard_source import EventRecorder
 
 DEFAULT_OUTPUT = Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "arducore/virtual-tests"
 
-# Restoring inputs and RESET are deliberately separate observed steps.
-STEPS = (
-    ("Normal", "normal", {"state": 1, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .5),
-    ("Yakin engel", "near", {"state": 3, "dist_min": 0, "dist_max": 19.9, "temp_min": 1, "temp_max": 33}, .3),
-    ("Normal / alarm temizleme", "normal", {"state": 1, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .3),
-    ("Yuksek sicaklik", "hot", {"state": 3, "temp_min": 35.1, "dist_min": 25}, .3),
-    ("Normal / soguma", "normal", {"state": 1, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .3),
-    ("Mesafe kaybi", "distance_loss", {"state": 4, "dist": -1}, .3),
-    ("Geri gelme / FAULT kilidi", "normal", {"state": 4, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .8),
-    ("Acik RESET / AUTO", "reset", {"state": 1, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .3),
-    ("Sicaklik gecersiz", "temperature_loss", {"state": 4, "temp": -1}, .3),
-    ("Geri gelme / FAULT kilidi", "normal", {"state": 4, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .8),
-    ("Acik RESET / AUTO", "reset", {"state": 1, "dist_min": 25, "temp_min": 1, "temp_max": 33}, .3),
-)
+from acceptance_plan import COMMANDS, PROFILES, STEPS, plan
 
 
 def sha(path):
@@ -36,7 +23,7 @@ def sha(path):
 
 
 def matches(data, expected):
-    if data.get("profile") != 0 or data.get("alarm") != (expected["state"] in (3, 4)):
+    if data.get("profile") != expected.get("profile", 0) or data.get("alarm") != (expected["state"] in (3, 4)):
         return False
     for key, value in expected.items():
         if key.endswith("_min"):
@@ -51,7 +38,10 @@ def matches(data, expected):
 
 
 class AutomaticTest:
-    def __init__(self, source, parent, clock=time.monotonic):
+    def __init__(self, source, parent, clock=time.monotonic, profile="full"):
+        self.steps, self.skipped = plan(profile)
+        self.profile = profile
+        self.identity = PROFILES.index(profile)
         self.source, self.clock = source, clock
         self.started = clock()
         self.started_utc = datetime.now(timezone.utc).isoformat()
@@ -65,9 +55,11 @@ class AutomaticTest:
         self.deadline = self.started + 8
         self.initial_drops = source.dropped
         self.results = [{"name": name, "action": action, "expected": expected,
-                         "status": "pending", "observed": None}
-                        for name, action, expected, hold in STEPS]
+                         "hold_seconds": hold, "status": "pending", "observed": None}
+                        for name, action, expected, hold in self.steps]
         self.provenance = {"runner_sha256": sha(source.runner), "elf_sha256": sha(source.elf)}
+        self.plan_sha256 = hashlib.sha256(json.dumps({"steps": self.steps, "skipped": self.skipped}, sort_keys=True).encode()).hexdigest()
+        self.telemetry_sha256 = None
         self.directory = Path(parent) / ("arducore-test-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8])
         self.directory.mkdir()
         self.recorder = EventRecorder(self.directory / "telemetry.jsonl", "simavr")
@@ -83,7 +75,9 @@ class AutomaticTest:
 
     def save(self):
         report = {"kind": "virtual_acceptance_run", "source": "simavr",
-                  "hardware_verified": False, "profile": "full",
+                  "hardware_verified": False, "schema_version": 2, "profile": self.profile,
+                  "skipped": self.skipped, "plan_sha256": self.plan_sha256,
+                  "telemetry_sha256": self.telemetry_sha256,
                   "started_utc": self.started_utc, "finished_utc": self.finished_utc,
                   "status": self.status, "reason": self.reason,
                   "duration_seconds": round(self.clock() - self.started, 3),
@@ -96,7 +90,7 @@ class AutomaticTest:
     def finish(self, status, reason=""):
         if not self.active:
             return
-        if status == "passed" and (self.index != len(STEPS) or
+        if status == "passed" and (self.index != len(self.steps) or
                                     not all(item["status"] == "passed" for item in self.results) or
                                     self.source.dropped != self.initial_drops):
             status, reason = "failed", "Incomplete or dropped step evidence"
@@ -116,16 +110,20 @@ class AutomaticTest:
             except OSError as exc:
                 self.status, self.reason = "failed", "Capture close failure: " + str(exc)
         try:
+            self.telemetry_sha256 = sha(self.directory / "telemetry.jsonl")
+        except OSError as exc:
+            self.status, self.reason = "failed", "Capture hash failure: " + str(exc)
+        try:
             self.save()
         except (OSError, ValueError) as exc:
             self.status, self.reason = "failed", "Report write failure: " + str(exc)
 
-    def cancel(self):
-        self.finish("cancelled", "User stopped the virtual test")
+    def cancel(self, reason="User stopped the virtual test"):
+        self.finish("cancelled", reason)
 
     def next_step(self):
         self.index += 1
-        if self.index == len(STEPS):
+        if self.index == len(self.steps):
             self.finish("passed")
             return
         self.marker = self.stable = self.observed = None
@@ -133,9 +131,9 @@ class AutomaticTest:
         self.deadline = self.clock() + 8
         self.results[self.index]["status"] = "running"
         try:
-            action = STEPS[self.index][1]
-            if action == "reset":
-                self.source.send(255)
+            action = self.steps[self.index][1]
+            if action in COMMANDS:
+                self.source.send(*COMMANDS[action])
             else:
                 self.source.apply_scenario(action)
             self.recorder.write("automatic_step", {"index": self.index, **self.results[self.index]})
@@ -151,8 +149,8 @@ class AutomaticTest:
         elif self.clock() >= self.deadline:
             self.finish("failed", "Timed out waiting for transport marker and fresh matching telemetry")
         elif self.index < 0 and self.source.profile is not None:
-            if self.source.profile != 0:
-                self.finish("failed", "Automatic test requires the full profile")
+            if self.source.profile != self.identity:
+                self.finish("failed", "Expected profile: " + self.profile + ", received ID " + str(self.source.profile))
             else:
                 self.next_step()
 
@@ -173,10 +171,11 @@ class AutomaticTest:
             return
         if self.index < 0:
             return
-        name, action, expected, hold = STEPS[self.index]
+        name, action, expected, hold = self.steps[self.index]
         if self.marker is None:
-            if ((kind == "scenario" and action != "reset" and data.get("name") == action) or
-                (kind == "sent" and action == "reset" and data.get("command") == 255)):
+            if ((kind == "scenario" and action not in COMMANDS and data.get("name") == action) or
+                (kind == "sent" and action in COMMANDS and
+                 (data.get("command"), data.get("data", 0)) == COMMANDS[action])):
                 self.marker = self.clock()
             return
         if kind != "telemetry" or self.clock() - self.marker < .2:

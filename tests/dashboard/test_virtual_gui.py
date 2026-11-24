@@ -19,7 +19,7 @@ RUNNER = os.environ.get("ARDUCORE_SIM_RUNNER")
 ELF = os.environ.get("ARDUCORE_SIM_ELF")
 
 
-@unittest.skipUnless(Dashboard and RUNNER and ELF and os.environ.get("DISPLAY"), "Requires Tk display and explicit simulator paths")
+@unittest.skipUnless(Dashboard and RUNNER and ELF and (os.environ.get("DISPLAY") and os.environ.get("ARDUCORE_SOFTWARE_DISPLAY") == "1"), "Requires Tk display and explicit simulator paths")
 class VirtualGuiTests(unittest.TestCase):
     def test_sensor_presets_alarm_fault_restore_and_explicit_reset(self):
         root = tk.Tk()

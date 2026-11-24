@@ -94,6 +94,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demo", action="store_true")
     mode.add_argument("--file", type=Path)
+    mode.add_argument("--report", type=Path, help="Open recorded automatic acceptance evidence")
     mode.add_argument("--virtual", action="store_true")
     parser.add_argument("--profile", choices=PROFILES, default="full")
     parser.add_argument("--prepare", action="store_true", help="Explicitly fetch/build the pinned simulator and profile")
@@ -114,6 +115,10 @@ def main(argv=None):
             cache = args.cache.expanduser().resolve()
             runner, elf = prepare(cache, args.profile, args.cli_config) if args.prepare else cached(cache, args.profile)
             command += ["--runner", str(runner), "--elf", str(elf)]
+        elif args.report:
+            if not args.report.is_file():
+                raise ValueError("Report must exist and be a regular file")
+            command += ["--report", str(args.report.resolve())]
         elif args.file:
             if not args.file.is_file():
                 raise ValueError("Recording must exist and be a regular file")

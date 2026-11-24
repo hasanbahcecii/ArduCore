@@ -46,6 +46,7 @@ def main():
             if not number.isdigit():
                 raise RuntimeError("Invalid virtual display response")
             environment["DISPLAY"] = ":" + number
+            environment["ARDUCORE_SOFTWARE_DISPLAY"] = "1"
             tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests/dashboard", "-v"],
                                    cwd=ROOT, env=environment, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, text=True, timeout=120)

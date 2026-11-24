@@ -129,7 +129,7 @@ class AutomaticUnitTests(unittest.TestCase):
         self.assertEqual(json.loads((self.run.directory / "report.json").read_text())["status"], "failed")
 
 
-@unittest.skipUnless(Dashboard and os.environ.get("DISPLAY") and os.environ.get("ARDUCORE_SIM_RUNNER") and
+@unittest.skipUnless(Dashboard and (os.environ.get("DISPLAY") and os.environ.get("ARDUCORE_SOFTWARE_DISPLAY") == "1") and os.environ.get("ARDUCORE_SIM_RUNNER") and
                      os.environ.get("ARDUCORE_SIM_ELF"), "Requires Tk software display and explicit simulator")
 class AutomaticGuiTests(unittest.TestCase):
     def setUp(self):
@@ -170,6 +170,20 @@ class AutomaticGuiTests(unittest.TestCase):
             session = load_session(run.directory / "telemetry.jsonl")
             self.assertTrue(any(item.data["state"] == 4 for item in session.records))
             self.assertEqual(self.app.session.records[-1].data["state"], 1)
+
+    @unittest.skipUnless(os.environ.get("ARDUCORE_SIM_ELF_DIR"), "Requires all-profile ELF directory")
+    def test_uart_profile_ui_runs_only_applicable_checks(self):
+        image = Path(os.environ["ARDUCORE_SIM_ELF_DIR"]) / "uart/arducore.ino.elf"
+        self.app.start_virtual(os.environ["ARDUCORE_SIM_RUNNER"], image)
+        self.wait(lambda: self.app.virtual.profile == 1 and str(self.app.auto_button["state"]) == "normal")
+        self.assertEqual(str(self.app.scenario_button["state"]), "disabled")
+        with tempfile.TemporaryDirectory() as folder:
+            run = self.app.start_auto_test(folder)
+            self.wait(lambda: not run.active)
+            self.assertEqual(run.status, "passed", run.reason)
+            self.assertEqual(run.profile, "uart")
+            self.assertEqual(len(run.results), 6)
+            self.assertEqual(len(run.skipped), 4)
 
     def test_existing_manual_capture_is_not_interrupted(self):
         from dashboard_source import EventRecorder

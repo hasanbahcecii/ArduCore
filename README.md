@@ -165,7 +165,19 @@ distance loss, invalid temperature). Restoring inputs never sends RESET.
 Test Raporu displays six-profile stack/SRAM observations as archived software
 evidence, with an explicit physical-validation boundary.
 
-The full-profile live panel also has Oto Test: a fresh virtual MCU runs eleven
-sensor/alarm/fault/recovery checks, displays per-step comparisons and saves a
+Every prepared profile has Oto Test: a fresh virtual MCU runs its applicable
+sensor or mode/status checks, displays per-step comparisons and saves a
 unique JSON report plus replayable telemetry. Stop/cancel and incomplete evidence
 remain distinct from a pass. See the desktop guide for output paths and limits.
+
+Automatic acceptance can also run without Tk or a display:
+
+```sh
+python3 tools/virtual_test.py --all-profiles --report-dir ./acceptance-results
+```
+
+Runs are sequential, use the prepared local cache, and never fetch, build or
+upload. A batch JSON records every requested profile and distinguishes failures,
+cancellation and tasks not run. The panel's Raporlar menu opens saved automatic
+reports and verifies associated telemetry hashes before replay. See the desktop
+guide for profile coverage, resource guards, exit codes and report compatibility.

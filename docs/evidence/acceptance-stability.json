@@ -1,0 +1,69 @@
+{
+  "kind": "sequential_profile_acceptance_stability",
+  "hardware_verified": false,
+  "started_utc": "2026-11-24T22:21:01.249114+00:00",
+  "finished_utc": "2026-11-24T22:37:30.204740+00:00",
+  "runs": 120,
+  "passed": 120,
+  "applied_checks": 820,
+  "profiles": {
+    "full": {
+      "runs": 20,
+      "applicable_steps_per_run": 11,
+      "skipped_groups_per_run": 0,
+      "elf_sha256": "e5a096696353afeb94fe4e39ccdd91ac52619a2c756edcce3dbe7a5c5ea63ac2",
+      "plan_sha256": "9ddd731612822615c108204482f3554326d1514bd9aefd0419c6c1cde07e3bf1"
+    },
+    "uart": {
+      "runs": 20,
+      "applicable_steps_per_run": 6,
+      "skipped_groups_per_run": 4,
+      "elf_sha256": "9c6e941ec1e88b0dd97d2de158729e45a439f620f16622f45295275c42c99b34",
+      "plan_sha256": "55ea975db210d373de145b2df4f988c96e6889a230401514f941ea274b858cdc"
+    },
+    "distance": {
+      "runs": 20,
+      "applicable_steps_per_run": 6,
+      "skipped_groups_per_run": 2,
+      "elf_sha256": "ca12acb2eabe8119c49ac6155df14340b42b87871845355b99dd428bbe1d75bb",
+      "plan_sha256": "a7354392f86c54511b8e9362df601b082c70cbb8f3d5b087a6326d86f6051101"
+    },
+    "temperature": {
+      "runs": 20,
+      "applicable_steps_per_run": 6,
+      "skipped_groups_per_run": 2,
+      "elf_sha256": "e20900f725c50abc1083a512054e84c214becef1b3534218988f1635804f258e",
+      "plan_sha256": "6488b93b38c7253479ccb678bec470b2bc9521554121b57a2351def3efa513f9"
+    },
+    "buzzer": {
+      "runs": 20,
+      "applicable_steps_per_run": 6,
+      "skipped_groups_per_run": 4,
+      "elf_sha256": "90a4370e84f7ba1dd268666d4e2ef8df14c9d4d047fc17d9a9eebf05e67702bb",
+      "plan_sha256": "cf2d1328e5534f0b7265dec80b5655160f1356a050e754bfba3d0b80ac12442f"
+    },
+    "servo": {
+      "runs": 20,
+      "applicable_steps_per_run": 6,
+      "skipped_groups_per_run": 4,
+      "elf_sha256": "1b84b09681e22cf8761a2a2e37dbc5ba9e09cade7e28b0dbd2d61e92a29e5b1c",
+      "plan_sha256": "0d0d856f3b64c782fef4a4ecf67012775997d90f0003cfa50ed6700e7594a263"
+    }
+  },
+  "python_rss_first_bytes": 21831680,
+  "python_rss_peak_bytes": 23998464,
+  "open_fds_baseline": 4,
+  "open_fds_observed": [
+    4
+  ],
+  "local_limits": {
+    "cpu_equivalent": 1,
+    "affinity": [
+      11
+    ],
+    "nice": 19,
+    "memory_bytes": 1610612736,
+    "swap_bytes": 0
+  },
+  "scope": "Observed software runs; not exhaustive memory proof or physical validation"
+}

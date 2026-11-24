@@ -53,8 +53,11 @@ See memory.md and bench-assistant.md. No physical device was accessed.
 - Local Tk desktop panel with a clearly marked synthetic demo.
 - One-command demo/recording/virtual launcher with explicit preparation and artifact hashes.
 - Profile-aware virtual sensor presets, no implicit firmware reset, and a read-only report viewer.
-- Full-profile automatic acceptance runs with explicit reset steps, fresh-sample
-  comparisons, cancellation and independent JSON/JSONL evidence.
+- Six-profile automatic acceptance plans with explicit skipped sensor groups.
+- Shared GUI/headless acceptance engine, sequential batches and bounded repeats.
+- Explicit reset steps, fresh-sample comparisons, cancellation and independent
+  JSON/JSONL evidence; hashes tie reports to their recorded telemetry.
+- Bounded read-only archive viewer with legacy full-report compatibility.
 - Bounded JSONL import, profile/state/alarm filters, summaries and plots.
 - Clock-driven replay, seek, speed control, exclusive-create CSV/JSONL exports.
 - Explicit local simavr connection, simulated commands and stream capture.

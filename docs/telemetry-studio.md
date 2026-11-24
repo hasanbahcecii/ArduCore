@@ -126,7 +126,7 @@ Tk importability and artifact readiness, not whether a desktop display is open.
 
 ## Recorded validation report
 
-Test Raporu opens the repository's archived six-profile instruction/stack report.
+Raporlar / AVR-SRAM opens the repository's archived six-profile instruction/stack report.
 It shows checkpoint counts, static SRAM, observed stack and minimum observed gap,
 the gap budget, artifact hashes and source filename. A gap below the report's
 budget is marked red. Baska rapor ac accepts the same report schema, including a
@@ -139,15 +139,15 @@ when tying evidence to a build. Observed stack use is not an exhaustive bound;
 physical tests remain deferred.
 
 
-## Automatic full-profile virtual test
+## Automatic profile-aware virtual test
 
-Connect a prepared full-profile simulator and click Oto Test. No folder dialog is
+Connect any prepared profile simulator and click Oto Test. No folder dialog is
 needed. The tool starts a fresh virtual MCU session, locks manual commands/input
 controls and captures its own telemetry. Stop any manual capture first; it is
 never silently interrupted. This test does include explicit firmware RESET
 commands, unlike the ordinary input presets.
 
-Eleven observed steps cover normal inputs, near obstacle, clearing the alarm,
+The full profile retains eleven observed steps covering normal inputs, near obstacle, clearing the alarm,
 high temperature, cooling, missing distance echo, input restoration with FAULT
 still latched, explicit RESET, invalid temperature, restoration with FAULT still
 latched, and another explicit RESET. Each step waits for its transport marker,
@@ -160,7 +160,7 @@ and observed payload. Each run creates a unique directory under
 $XDG_STATE_HOME/arducore/virtual-tests, or ~/.local/state/arducore/virtual-tests:
 
 - report.json: status, reason, per-step evidence, UTC start/end, runner/ELF SHA-256,
-  queue-drop count and an explicit hardware_verified=false boundary.
+  queue-drop count and an explicit hardware_verified=false boundary. New reports also record\n  a plan SHA-256 and the SHA-256 of the closed telemetry capture.
 - telemetry.jsonl: the existing replay-compatible host format, including input,
   reset-transmission and automatic-step events. Replay never executes these.
 
@@ -173,5 +173,78 @@ the existing 64 MiB cap. A process crash can leave an incomplete report.
 Testi Durdur or closing the progress window during a run cancels it, saves partial
 results and stops its virtual child/queued actions. Closing the main window does
 the same. After a successful run, the fresh simulator remains available in AUTO
-for manual exploration. Automatic runs are currently limited to the full profile.
+for manual exploration. Full runs 11 steps; distance and temperature run 6 applicable sensor checks each.
+UART, buzzer and servo run 6 mode/status/telemetry checks each, with disabled
+sensors required to remain -1. Unsupported sensor groups are recorded as skipped,
+not counted as passed. Atlanan kontroller lists their reasons. These actuator
+profiles check logical mode/telemetry here; GPIO/PWM observations remain in the
+separate all-profile instruction matrix. The status request checks transmission
+and subsequent valid telemetry; the wire protocol has no distinct acknowledgement.
 Physical sensors, actuators, electrical timing and wiring remain unverified.
+
+
+## Headless sequential batches
+
+The same acceptance engine runs without Tk, Xvfb, a desktop display, network
+access, uploads or physical serial ports. It uses an existing prepared cache:
+
+    python3 tools/virtual_test.py --all-profiles --report-dir ./acceptance-results
+    python3 tools/virtual_test.py --profile distance --report-dir ./acceptance-results
+
+For explicit CI/local build artifacts:
+
+    python3 tools/virtual_test.py --all-profiles --runner /path/runner --elf-dir /path/profiles --report-dir ./acceptance-results
+
+The ELF directory layout is <profile>/arducore.ino.elf. A single profile can use
+--runner /path/runner --elf /path/image.elf instead. --cache selects a different
+prepared studio cache. The CLI never prepares missing artifacts automatically.
+Only execute a trusted locally built runner.
+
+--repeat 1..20 repeats the selected profiles sequentially in one process.
+--timeout 5..180 bounds each run (default 90 seconds); individual step/startup
+deadlines remain eight seconds. Each run has its own JSON/JSONL directory.
+batch.json checkpoints every requested task, its result, report path and counts.
+Missing/wrong images are failures, not skips. SIGINT/SIGTERM preserve partial
+results, stop/reap the virtual child and explicitly mark remaining tasks not run.
+
+Exit codes: 0 all requested runs passed; 1 a run/storage/configuration failure;
+2 invalid command arguments; 130 cancellation/resource-floor stop. A cancelled,
+incomplete or partially missing batch cannot pass. Host observations include
+Python peak RSS and the open-descriptor count after source shutdown; these are
+observations of that process, not combined OS resource limits.
+
+Optional resource guards:
+
+    python3 tools/virtual_test.py --all-profiles --repeat 20 --min-available-mib 3072 --min-free-mib 3072 --disk-budget-mib 512
+
+Memory/free-disk floors default to disabled (0); batch output has a default
+512 MiB budget, configurable from 1 to 1024 MiB. Guards are polled during runs,
+cancel active work and stop the remaining chain. CPU affinity/priority, aggregate
+RSS and swap limits must be applied with OS controls; CLI flags do not imply
+those limits. No GPU framework is used.
+
+## Opening saved automatic results
+
+Raporlar / Kayitli otomatik test ac accepts an individual report.json or a
+batch.json. A batch table shows all requested profile/repetition results,
+including tasks never run, and opens the selected individual evidence. Relative
+references cannot escape the batch directory, and a passed index is checked
+against its individual report before opening.
+
+    python3 tools/studio.py --report /path/to/report.json
+    python3 tools/studio.py --report /path/to/batch.json
+
+Opening evidence does not create a virtual device or execute recorded actions.
+Telemetry replay is an explicit button; like opening any recording, it stops the
+current virtual source if one is active. New captures are SHA-256 checked before
+replay; old full-profile reports without a capture hash remain readable and are
+labelled accordingly. Recorded running results display as incomplete.
+Unsupported schemas, oversized files (1 MiB), contradictory passed observations
+and invalid counters/measurements are rejected before the current session changes.
+The viewer is read-only and never treats archived evidence as live CI status.
+
+GUI regression tests run only with the isolated software-display launcher.
+Direct discovery skips GUI cases unless its explicit software-display marker is
+set; the launcher starts Xvfb, disables GLX/DRI3 and sets that marker itself.
+
+Local [stability evidence](evidence/acceptance-stability.json) records 20 sequential\nruns per profile (120 total, 820 applicable checks). File descriptors stayed at\nthe baseline after each source shutdown; process RSS is reported as an observed\nhigh-water mark, not a proof of an exhaustive upper bound.\n

@@ -91,13 +91,18 @@ jobs:
         run: |
           export ARDUCORE_AUTOTEST_REPORT_DIR="$RUNNER_TEMP/automatic-tests"
           /usr/bin/python3 tests/dashboard/run_software_display.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --report "$RUNNER_TEMP/dashboard-performance.json"
+      - name: Run all-profile acceptance without a display
+        run: |
+          python tools/virtual_test.py --all-profiles --runner "$ARDUCORE_SIM_RUNNER" --elf-dir "$ARDUCORE_SIM_ELF_DIR" --report-dir "$RUNNER_TEMP/acceptance-batches"
       - name: Short deterministic stress check
         run: |
           python tests/simulation/soak.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --minutes 1 --report "$RUNNER_TEMP/soak.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: simulator-soak
           path: |
+            ${{ runner.temp }}/acceptance-batches
             ${{ runner.temp }}/automatic-tests
             ${{ runner.temp }}/dashboard-performance.json
             ${{ runner.temp }}/soak.json

@@ -17,7 +17,7 @@ except ImportError:
 import session_log as logs
 
 
-@unittest.skipUnless(Dashboard and os.environ.get("DISPLAY"), "GUI tests require Tk and a software X display")
+@unittest.skipUnless(Dashboard and (os.environ.get("DISPLAY") and os.environ.get("ARDUCORE_SOFTWARE_DISPLAY") == "1"), "GUI tests require Tk and a software X display")
 class GuiTests(unittest.TestCase):
     def setUp(self):
         self.root = tk.Tk()

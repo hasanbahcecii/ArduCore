@@ -15,6 +15,8 @@ from virtual_scenarios import available
 from validation_reports import show_report
 from automatic_test import AutomaticTest, DEFAULT_OUTPUT
 from automatic_panel import AutomaticPanel
+from acceptance_reports import load_acceptance, read_document
+from acceptance_batches import show_batch
 
 BG = "#0b1220"
 PANEL = "#131e30"
@@ -100,7 +102,13 @@ class Dashboard:
         self.button(header, "Demo", self.show_demo).pack(side="right", padx=8)
         self.virtual_button = self.button(header, "Sanal Cihaz", self.choose_virtual)
         self.virtual_button.pack(side="right")
-        self.button(header, "Test Raporu", self.show_validation).pack(side="right", padx=8)
+        reports = tk.Menubutton(header, text="Raporlar", bg=EDGE, fg=TEXT, relief="flat",
+                                padx=13, pady=8, font=("DejaVu Sans", 10, "bold"))
+        menu = tk.Menu(reports, tearoff=False)
+        menu.add_command(label="AVR / SRAM raporu", command=self.show_validation)
+        menu.add_command(label="Kayitli otomatik test ac", command=self.choose_acceptance_report)
+        reports.configure(menu=menu)
+        reports.pack(side="right", padx=8)
         main = tk.Frame(self.root, bg=BG, padx=24, pady=16)
         main.pack(fill="both", expand=True)
         intro = tk.Frame(main, bg=BG)
@@ -201,7 +209,7 @@ class Dashboard:
             self.command_buttons.append(button)
         self.auto_button = self.button(command_row, "Oto Test", self.toggle_auto_test)
         self.auto_button.pack(side="left", padx=12)
-        self.label(command_row, "Full / yeni sanal oturum", 9, MUTED).pack(side="left")
+        self.label(command_row, "Yeni sanal oturum", 9, MUTED).pack(side="left")
         scenario_row = tk.Frame(self.virtual_controls, bg=BG)
         scenario_row.pack(fill="x", pady=(8, 0))
         self.label(scenario_row, "Sanal sensor girdileri:", 10, MUTED).pack(side="left")
@@ -481,6 +489,23 @@ class Dashboard:
             except (OSError, ValueError) as exc:
                 messagebox.showerror("D\u0131\u015fa aktarma", str(exc))
 
+    def open_acceptance_report(self, path):
+        if read_document(path).get("kind") == "virtual_acceptance_batch":
+            return show_batch(self.root, path, self.open_acceptance_report)
+        recorded = load_acceptance(path)
+        return AutomaticPanel(self.root, recorded, lambda: None,
+                              replay=self.load_file, archived=True)
+
+    def choose_acceptance_report(self):
+        path = filedialog.askopenfilename(title="Kayitli otomatik test raporu",
+                                          initialdir=str(DEFAULT_OUTPUT) if DEFAULT_OUTPUT.is_dir() else None,
+                                          filetypes=(("JSON", "*.json"),))
+        if path:
+            try:
+                self.open_acceptance_report(path)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror("Kayitli rapor", str(exc))
+
     def show_validation(self):
         try:
             return show_report(self.root)
@@ -498,7 +523,7 @@ class Dashboard:
         for button in self.command_buttons:
             button.configure(state="disabled" if active else "normal")
         self.auto_button.configure(text="Testi Durdur" if active else "Oto Test",
-                                   state="normal" if active or (self.virtual and self.virtual.profile == 0 and not self.recorder) else "disabled")
+                                   state="normal" if active or (self.virtual and self.virtual.profile in logs.host.PROFILES and not self.recorder) else "disabled")
         self.record_button.configure(state="normal" if self.virtual and not active else "disabled")
         if self.scenario.get() not in self.scenario_choices:
             self.scenario.set(labels[0] if labels else "Bu profilde aktif sensor yok / veri bekleniyor")
@@ -530,18 +555,19 @@ class Dashboard:
     def start_auto_test(self, directory):
         if self.auto_run and self.auto_run.active:
             raise RuntimeError("A virtual test is already running")
-        if not self.virtual or self.virtual.profile != 0:
-            raise ValueError("Automatic testing requires a connected full profile")
+        if not self.virtual or self.virtual.profile not in logs.host.PROFILES:
+            raise ValueError("Automatic testing requires a connected known profile")
         if self.recorder:
             raise ValueError("Stop the manual capture before starting automatic testing")
         runner, elf = self.virtual.runner, self.virtual.elf
+        profile = logs.host.PROFILES[self.virtual.profile]
         if self.auto_panel and self.auto_panel.window.winfo_exists():
             self.auto_panel.window.destroy()
         self.start_virtual(runner, elf)  # A fresh MCU gives a reproducible baseline.
         if not self.virtual:
             raise RuntimeError("Could not restart the virtual device")
         try:
-            self.auto_run = AutomaticTest(self.virtual, directory)
+            self.auto_run = AutomaticTest(self.virtual, directory, profile=profile)
             self.auto_panel = AutomaticPanel(self.root, self.auto_run, self.cancel_auto_test)
         except (OSError, ValueError, RuntimeError):
             self.stop_virtual()
@@ -772,13 +798,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--file", type=Path, help="Recorded JSONL or raw telemetry")
+    source.add_argument("--report", type=Path, help="Read-only recorded acceptance JSON")
     source.add_argument("--demo", action="store_true", help="Synthetic offline demo (default)")
     parser.add_argument("--runner", type=Path, help="Optional headless simulator executable")
     parser.add_argument("--elf", type=Path, help="ELF for the explicitly selected virtual device")
     args = parser.parse_args(argv)
     if bool(args.runner) != bool(args.elf):
         parser.error("--runner and --elf must be provided together")
-    if args.runner and (args.file or args.demo):
+    if args.runner and (args.file or args.demo or args.report):
         parser.error("Choose a recording/demo or a virtual device, not both")
     if args.runner and (not args.runner.is_file() or not args.elf.is_file()):
         parser.error("Simulator runner and ELF must exist")
@@ -787,7 +814,13 @@ def main(argv=None):
     except tk.TclError as exc:
         parser.exit(1, "Desktop display / Tk unavailable: " + str(exc) + "\n")
     app = Dashboard(root)
-    if args.file:
+    if args.report:
+        try:
+            app.open_acceptance_report(args.report)
+        except (OSError, ValueError) as exc:
+            app.close()
+            parser.exit(1, "Report: " + str(exc) + "\n")
+    elif args.file:
         app.load_file(args.file)
     elif args.runner:
         app.start_virtual(args.runner, args.elf)
