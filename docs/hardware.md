@@ -81,12 +81,12 @@ Distance profile 2 was compiled (7258 flash/763 static SRAM bytes), written and
 fully verified with avrdude 7.1. A settled passive read captured two 10.4 cm
 samples with ALARM=true/state=3 and error/drop counters zero. The user subsequently
 confirmed a laptop approximately 10 cm in front of the sensor, consistent with
-those two readings; this was not a measured calibration reference was reported. A malformed
-line then contained a new READY startup banner inside truncated telemetry. A board
+those two readings. The reference was approximate, not a measured calibration.
+A malformed line then contained a new READY startup banner inside truncated telemetry. A board
 restart is a possibility, but power, watchdog and host reset causes were not
 measured or distinguished. That observation failed the stream check: it is not
-a sensor test pass, calibration or threshold verification. Another attempt exhausted its bounded
-read budget without valid telemetry. No serial mode commands were sent during
+a sensor test pass, calibration or threshold verification. Another attempt
+exhausted its bounded read budget without valid telemetry. No serial mode commands were sent during
 these distance observations. The board currently contains distance profile 2.
 
 Machine-readable [session evidence](evidence/hardware-2026-12-05/session.json)
@@ -96,3 +96,8 @@ distance logs have explicitly labeled bounded excerpts and full local-log hashes
 Known-distance targets, threshold sweeps, loss/recovery, other components and the
 final integrated system remain pending. No actuator, voltage, PWM waveform or
 mechanical accuracy claim follows from these checks.
+
+Next physical setup: point the sensor away from the nearby laptop toward a flat
+target approximately 30..50 cm away, without changing powered wiring. Recheck
+stream integrity and any unexpected READY banners before attempting a near/far
+threshold sweep. No far-target observation has yet been recorded.
