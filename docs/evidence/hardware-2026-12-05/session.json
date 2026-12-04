@@ -186,7 +186,7 @@
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "HC-SR04 remains deferred and LM35 calibration/thermal thresholds unverified. For buzzer, confirm TMBA12A05 versus TMB12A05 marking and transistor/driver parts before wiring or uploading.",
+    "Brief manual buzzer sound confirmation from the 5V supply rail only, using marked polarity; then identify transistor/driver parts for D7-controlled testing. No buzzer test has run yet.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -770,8 +770,8 @@
   },
   "lm35_stage_disposition": "Three initial observation windows recorded; absolute calibration, a convincing thermal response and 35/33 C threshold transitions are not verified. No further thermal trial is required before choosing the next component.",
   "buzzer_preparation": {
-    "owner_reported_marking": "TMBA12A05",
-    "exact_model_match_confirmed": false,
+    "owner_reported_marking": "TMB12A05",
+    "exact_model_match_confirmed": true,
     "candidate_reference_model": "TMB12A05",
     "reference_source": "https://atta.szlcsc.com/upload/public/pdf/source/20241025/8A17FE04D767D19A35A06DEF9A82AB1E.pdf",
     "uno_io_reference": "https://store.arduino.cc/products/arduino-uno-rev3/",
@@ -787,6 +787,9 @@
     "static_sram_bytes": 759,
     "firmware_hex_sha256": "2adbb291f24b3607cb86bfbf0f8ab343e373ceeac304d0c4f3ddeff7b67ffd56",
     "uploaded": false,
-    "physical_sound_tested": false
+    "physical_sound_tested": false,
+    "lead_count": 2,
+    "manufacturer_confirmed": false,
+    "manual_power_rail_sound_test": "planned only: USB-off wiring, buzzer + to Uno 5V rail and other terminal to GND; briefly restore USB, listen, then remove USB. No GPIO current path or firmware control is tested."
   }
 }

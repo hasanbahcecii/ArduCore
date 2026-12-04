@@ -448,3 +448,23 @@ with power removed and perform bounded on/off checks.
 
 Sources: [manufacturer TMB12A05 specification](https://atta.szlcsc.com/upload/public/pdf/source/20241025/8A17FE04D767D19A35A06DEF9A82AB1E.pdf),
 [Arduino Uno Rev3 published specifications](https://store.arduino.cc/products/arduino-uno-rev3/).
+
+
+## Buzzer model confirmation and manual-test plan: 2026-12-05
+
+The owner corrected the marking to **TMB12A05** and described a bare two-lead
+part with one long and one short lead. The prior spelling remains historical;
+the specific manufacturer is not independently identified. The model matches
+the referenced 5 V active-buzzer specification family. Use the positive-terminal
+marking for polarity rather than inferring it solely from trimmed lead length.
+
+The next planned check is a brief manual sound test powered from the Uno's 5 V
+supply rail, not an I/O pin: disconnect USB, remove LM35 wiring, connect the
+marked buzzer + terminal to 5V and the other terminal to GND, then briefly restore
+USB to listen and remove USB again. No software command can switch off a buzzer
+wired directly across the supply. This has **not yet been performed or reported**.
+
+D7 remains unconnected to the load. Its later controlled test needs an identified
+external transistor driver and appropriate supporting parts. The buzzer profile
+is compiled only; temperature profile 3 remains on the board. A rail-powered
+sound observation alone will not verify D7 actuation or the application profile.

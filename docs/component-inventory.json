@@ -89,9 +89,9 @@
       "owner_proposed_technique": "Timer-driven tone",
       "current_support_and_limits": "Current active-buzzer driver uses D7 GPIO on/off; timer-driven tone is not implemented and actual active/passive type is unconfirmed.",
       "quantity": null,
-      "owner_reported_marking": "TMBA12A05",
+      "owner_reported_marking": "TMB12A05",
       "candidate_reference_model": "TMB12A05",
-      "exact_model_match_confirmed": false,
+      "exact_model_match_confirmed": true,
       "candidate_reference": {
         "manufacturer_document": "Jiangsu Huawha/Huaneng TMB12A05 product specification",
         "rated_voltage_v": 5,
@@ -99,7 +99,11 @@
         "type": "electromagnetic active buzzer",
         "source": "https://atta.szlcsc.com/upload/public/pdf/source/20241025/8A17FE04D767D19A35A06DEF9A82AB1E.pdf"
       },
-      "driver_circuit_identification_pending": true
+      "driver_circuit_identification_pending": true,
+      "previous_reported_marking": "TMBA12A05 (subsequently corrected by owner)",
+      "lead_count": 2,
+      "owner_reported_leads": "one long, one short",
+      "manufacturer_confirmed": false
     },
     {
       "component": "LCD",
