@@ -43,15 +43,54 @@ HC-SR04 absence/no echo becomes unavailable data. An absent echo may also be
 caused by target geometry; FAULT indicates unavailable measurement, not a
 proven electrical disconnection.
 
-DHT11, stepper/ULN2003, joystick, potentiometer, LDR, IR, buttons, LEDs and LCD
-are possible future extensions. Their wiring is not integrated or verified;
-the LCD interface is unknown.
+Joystick, potentiometer, LDR, IR, buttons, LEDs, PIR, DC motor control and LCD
+are possible future integrations from the owner-reported stock below. Their
+application wiring and behavior are not implemented or verified. The owner
+reports an I2C LCD; its controller, address and size are unconfirmed. DHT11 and
+stepper/ULN2003 were mentioned in earlier extension ideas but are not reported
+available in this stock list.
 
 Default servo pulses are 1000..2000 us and can be changed at compile time within
 500..2500 us; neither the defaults nor accepted bounds are physical calibration.
 Changing from v0.7's Servo library endpoints is intentional. See bench-testing.md
 for isolated profiles and the future measurement/connection sequence.
 
+
+## Available components (owner reported, 2026-12-05)
+
+The owner confirmed the following stock groups and intended usage. Quantities,
+module variants and electrical ratings were not provided. This inventory does
+not declare firmware support, completed physical tests or simultaneous operation
+of every item on the Uno. The machine-readable counterpart is
+[component-inventory.json](component-inventory.json).
+
+| Available component | Intended role | Owner-proposed technique | Current project support / limits |
+| --- | --- | --- | --- |
+| HC-SR04 | Obstacle detection | Timer interrupt | Existing driver: PCINT2 edge capture with micros() timestamps; distance stability validation is incomplete. |
+| PIR | Area monitoring | External interrupt | Not integrated; exact module model not reported. |
+| DC motor + transistor | Fan/actuator simulation | PWM via timer registers | Not integrated; motor, transistor and supply ratings not reported. |
+| Servo | Direction indicator | PWM | Timer1 OC1A PWM implemented; actual servo model and mechanical calibration not confirmed. |
+| LM35 | Temperature | ADC | Interrupt-driven four-sample ADC driver implemented; physical accuracy test pending. |
+| LDR | Light level | ADC | Not integrated. |
+| Joystick | Manual override | Two ADC channels + button | Not integrated; analog axes and button behavior not verified. |
+| IR remote | Mode control | Interrupt + protocol | Not integrated; receiver availability/model and remote protocol not confirmed. |
+| Potentiometer | Speed/threshold setting | ADC | Not integrated; resistance/value not reported. |
+| Buzzer | Status signal | Timer-driven tone | Current active-buzzer driver uses D7 GPIO on/off; timer-driven tone is not implemented and actual active/passive type is unconfirmed. |
+| LCD | Telemetry | I2C | Not integrated; I2C is owner-reported, controller/address/display size unconfirmed. |
+| LED | Status indication | GPIO | Application status-LED feature not integrated; quantity/specifications unreported. |
+| Buttons | Mode/reset | Interrupt | Application button inputs not integrated; quantity/contact behavior unreported. |
+
+The proposed techniques are kept separate from the current drivers: HC-SR04
+currently uses pin-change interrupt edge capture rather than a new timer-capture
+implementation, and the current buzzer driver is active-buzzer GPIO on/off,
+not timer-driven tone. Servo code targets the baseline pulse interface; the
+stock servo model was not identified. I2C is the reported LCD interface, not a
+verified controller/address. An IR remote does not itself confirm the presence
+of a compatible receiver.
+
+Additional integrations require a Uno pin, ADC/I2C, interrupt and timer budget
+review before wiring or implementation. The inventory adds no pin assignments
+and does not change the pending sensor/power/reset isolation step.
 
 ## Physical session: 2026-12-05 (Europe/Istanbul)
 

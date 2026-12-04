@@ -84,6 +84,18 @@ and watchdog/bootloader recovery. The historical v0.8 software baseline did not
 use connected devices; the later partial hardware evidence is kept separate.
 Separate tests do not replace a final all-components system test.
 
+## Available stock and later Uno integrations
+
+The owner's 2026-12-05 inventory contains 13 component groups; see
+[hardware inventory](hardware.md#available-components-owner-reported-2026-12-05)
+and [structured stock record](component-inventory.json). PIR, DC motor/transistor,
+LDR, joystick, IR remote, potentiometer, I2C LCD, LED and application buttons are
+available according to the owner but not integrated. Timer-driven buzzer tone
+also remains a proposed extension, distinct from the existing GPIO driver.
+Complete the current sensor/power/reset isolation and staged validation before
+expanding the scope. Review resource conflicts before planning simultaneous Uno
+integration; no additional feature or physical-test completion is implied here.
+
 ## Future portability and extensions
 
 Select an STM32 board before assigning pins/timers and implementing HAL adapters.

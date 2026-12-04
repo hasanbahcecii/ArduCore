@@ -1,0 +1,122 @@
+{
+  "kind": "owner_reported_component_inventory",
+  "schema_version": 1,
+  "reported_date_local": "2026-12-05",
+  "timezone": "Europe/Istanbul",
+  "source": "User-provided list in the hardware test session",
+  "controller": {
+    "name": "Arduino Uno",
+    "previously_observed_usb_bridge": "CH340"
+  },
+  "availability_electrically_verified": false,
+  "quantities_reported": false,
+  "intended_techniques_are_not_implementation_claims": true,
+  "components": [
+    {
+      "component": "HC-SR04",
+      "intended_role": "Obstacle detection",
+      "owner_proposed_technique": "Timer interrupt",
+      "current_support_and_limits": "Existing driver: PCINT2 edge capture with micros() timestamps; distance stability validation is incomplete.",
+      "quantity": null
+    },
+    {
+      "component": "PIR",
+      "intended_role": "Area monitoring",
+      "owner_proposed_technique": "External interrupt",
+      "current_support_and_limits": "Not integrated; exact module model not reported.",
+      "quantity": null
+    },
+    {
+      "component": "DC motor + transistor",
+      "intended_role": "Fan/actuator simulation",
+      "owner_proposed_technique": "PWM via timer registers",
+      "current_support_and_limits": "Not integrated; motor, transistor and supply ratings not reported.",
+      "quantity": null
+    },
+    {
+      "component": "Servo",
+      "intended_role": "Direction indicator",
+      "owner_proposed_technique": "PWM",
+      "current_support_and_limits": "Timer1 OC1A PWM implemented; actual servo model and mechanical calibration not confirmed.",
+      "quantity": null
+    },
+    {
+      "component": "LM35",
+      "intended_role": "Temperature",
+      "owner_proposed_technique": "ADC",
+      "current_support_and_limits": "Interrupt-driven four-sample ADC driver implemented; physical accuracy test pending.",
+      "quantity": null
+    },
+    {
+      "component": "LDR",
+      "intended_role": "Light level",
+      "owner_proposed_technique": "ADC",
+      "current_support_and_limits": "Not integrated.",
+      "quantity": null
+    },
+    {
+      "component": "Joystick",
+      "intended_role": "Manual override",
+      "owner_proposed_technique": "Two ADC channels + button",
+      "current_support_and_limits": "Not integrated; analog axes and button behavior not verified.",
+      "quantity": null
+    },
+    {
+      "component": "IR remote",
+      "intended_role": "Mode control",
+      "owner_proposed_technique": "Interrupt + protocol",
+      "current_support_and_limits": "Not integrated; receiver availability/model and remote protocol not confirmed.",
+      "quantity": null
+    },
+    {
+      "component": "Potentiometer",
+      "intended_role": "Speed/threshold setting",
+      "owner_proposed_technique": "ADC",
+      "current_support_and_limits": "Not integrated; resistance/value not reported.",
+      "quantity": null
+    },
+    {
+      "component": "Buzzer",
+      "intended_role": "Status signal",
+      "owner_proposed_technique": "Timer-driven tone",
+      "current_support_and_limits": "Current active-buzzer driver uses D7 GPIO on/off; timer-driven tone is not implemented and actual active/passive type is unconfirmed.",
+      "quantity": null
+    },
+    {
+      "component": "LCD",
+      "intended_role": "Telemetry",
+      "owner_proposed_technique": "I2C",
+      "current_support_and_limits": "Not integrated; I2C is owner-reported, controller/address/display size unconfirmed.",
+      "quantity": null
+    },
+    {
+      "component": "LED",
+      "intended_role": "Status indication",
+      "owner_proposed_technique": "GPIO",
+      "current_support_and_limits": "Application status-LED feature not integrated; quantity/specifications unreported.",
+      "quantity": null
+    },
+    {
+      "component": "Buttons",
+      "intended_role": "Mode/reset",
+      "owner_proposed_technique": "Interrupt",
+      "current_support_and_limits": "Application button inputs not integrated; quantity/contact behavior unreported.",
+      "quantity": null
+    }
+  ],
+  "not_reported_in_this_stock_list": [
+    "DHT11",
+    "stepper motor",
+    "ULN2003 driver"
+  ],
+  "open_details": [
+    "Exact PIR and servo models",
+    "Motor/transistor/supply ratings and protection parts",
+    "Buzzer active/passive type",
+    "IR receiver presence/model and protocol",
+    "LCD controller, I2C address and size",
+    "Component quantities and resistor values"
+  ],
+  "integration_gate": "Review Uno pin, ADC/I2C, interrupt and timer budgets before assigning additional features; simultaneous support is not established.",
+  "hardware_test_scope_unchanged": "Existing UART pass and failed distance stability observations remain as recorded; adding inventory does not mark any component tested."
+}

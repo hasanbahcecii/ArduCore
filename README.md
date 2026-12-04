@@ -187,3 +187,7 @@ Seeded stress now covers all profiles with bounded replay journals. Saved report
 and acceptance batches can be compared from the Raporlar menu or with
 `python3 tools/compare_reports.py old.json new.json`. See the linked guides for
 plan/artifact identity checks and instruction-level boundary sweep limits.
+
+The [owner-reported component inventory](docs/hardware.md#available-components-owner-reported-2026-12-05)
+records available stock and intended techniques separately from implemented
+features and verified hardware behavior.
