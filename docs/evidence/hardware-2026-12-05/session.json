@@ -186,7 +186,7 @@
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "HC-SR04 remains deferred. LM35 samples are available but vary widely; test a controlled gentle warming response. Preserve nonzero initial RX count and do not claim calibration/stability.",
+    "HC-SR04 remains deferred. LM35: compare a hands-off cooling window, keep reference accuracy and thermal threshold/clearing verification pending.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -602,6 +602,86 @@
       ],
       "calibration_verified": false,
       "signal_stability_verified": false
+    }
+  },
+  "lm35_warming_observation": {
+    "kind": "physical_lm35dz_finger_warming_observation",
+    "started_utc": "2026-12-04T22:33:51.821373+00:00",
+    "user_setup": "User confirmed LM35DZ connected after USB-off instruction: flat marked face forward/leads down, pin1=5V,pin2=A0,pin3=GND; HC-SR04 removed. Not independently measured.",
+    "expected_profile": 3,
+    "commands_sent": 0,
+    "dtr": false,
+    "rts": false,
+    "settle_seconds": 3,
+    "observation_seconds": 30,
+    "calibration_verified": false,
+    "reference_temperature_available": false,
+    "thermal_threshold_transition_verified": false,
+    "firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
+    "manual_stimulus": "User confirmed holding plastic body with fingers after 20-30 seconds; instructed to keep holding during capture, without touching leads.",
+    "os_tty_exclusive": true,
+    "observation_complete": true,
+    "samples": 60,
+    "valid_temperature_samples": 60,
+    "temperature_min_c": 22.7,
+    "temperature_max_c": 26.6,
+    "temperature_mean_c": 24.352,
+    "states": [
+      1
+    ],
+    "invalid_events": 0,
+    "startup_banner_occurrences_after_settle": 0,
+    "serial_bytes_read": 7260,
+    "last_telemetry": {
+      "state": 1,
+      "dist": -1.0,
+      "temp": 26.3,
+      "alarm": false,
+      "profile": 3,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rejected": 0,
+      "reset_flags": 0
+    },
+    "elapsed_seconds": 30.046,
+    "finished_utc": "2026-12-04T22:34:24.883278+00:00",
+    "stream_clean": true,
+    "all_temperature_readings_available": true,
+    "status": "observations_passed_calibration_pending",
+    "report": "lm35-warming-report.json",
+    "events": "lm35-warming-events.jsonl",
+    "events_sha256": "981413fbd534579a5a36d78e5c76266d91023ded5b46a82f323c77d5fc81c60f",
+    "comparison": {
+      "initial": {
+        "samples": 60,
+        "minimum_c": 18.6,
+        "maximum_c": 31.2,
+        "mean_c": 23.7817,
+        "median_c": 23.9,
+        "standard_deviation_c": 2.8736
+      },
+      "finger_held": {
+        "samples": 60,
+        "minimum_c": 22.7,
+        "maximum_c": 26.6,
+        "mean_c": 24.3517,
+        "median_c": 23.9,
+        "standard_deviation_c": 1.2073
+      },
+      "mean_difference_c": 0.57,
+      "median_difference_c": 0.0,
+      "warming_stimulus_user_confirmed": true,
+      "continuous_transition_recorded": false,
+      "reference_temperature_available": false,
+      "calibration_verified": false,
+      "frame_stream_valid": true,
+      "rx_errors_first": 0,
+      "rx_errors_last": 0,
+      "rx_counter_changed_during_window": false,
+      "tx_drop_values": [
+        0
+      ],
+      "strict_capture_status": "observations_passed_calibration_pending"
     }
   }
 }

@@ -354,3 +354,37 @@ keeps these conclusions separate from the unmodified failed strict capture repor
 Reports and complete events: [LM35 initial report](evidence/hardware-2026-12-05/lm35-initial-report.json)
 and [event log](evidence/hardware-2026-12-05/lm35-initial-events.jsonl).
 HC-SR04 remains deferred at the owner's request; this test does not resume it.
+
+
+## LM35DZ finger-held observation: 2026-12-05
+
+The owner confirmed holding the plastic sensor body after the requested 20..30
+seconds of finger warming, and was asked to keep holding during capture without
+touching leads. Contact temperature/timing were not independently measured.
+The same production profile 3 was read for 30 seconds after settling, without
+commands or firmware changes, with fixed requested DTR/RTS and TIOCEXCL.
+
+Recorded strict capture status: **observations_passed_calibration_pending**. Samples: 60; malformed events: 0;
+READY occurrences after settling: 0. The raw strict result is preserved rather
+than changed after inspecting counter history.
+
+| Recorded window | Temperature range (C) | Mean (C) | Median (C) | Standard deviation (C) |
+| --- | --- | --- | --- | --- |
+| Initial, no controlled stimulus | 18.6..31.2 | 23.7817 | 23.9000 | 2.8736 |
+| Owner-confirmed finger held | 22.7..26.6 | 24.3517 | 23.9000 | 1.2073 |
+
+The held-window mean minus the initial-window mean was +0.5700 C. These are two
+separate recorded windows, not a continuously captured heating curve, formal
+causality test or calibrated temperature comparison.
+
+RX counter first/last: 0/0; changed during this window: False. TX-drop values: [0].
+
+No reference thermometer or measured ADC reference was used; finger contact can
+also affect mechanical contact/noise. Sensor calibration, robust signal stability,
+35 C entry/33 C clearing transitions and final integration remain unverified.
+A separate hands-off cooling observation is the next comparison, not a repeat
+of the deferred HC-SR04 diagnosis.
+
+Complete [report](evidence/hardware-2026-12-05/lm35-warming-report.json),
+[events](evidence/hardware-2026-12-05/lm35-warming-events.jsonl) and
+[comparison](evidence/hardware-2026-12-05/lm35-warming-comparison.json).

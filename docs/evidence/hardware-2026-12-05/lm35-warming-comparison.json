@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "samples": 60,
+    "minimum_c": 18.6,
+    "maximum_c": 31.2,
+    "mean_c": 23.7817,
+    "median_c": 23.9,
+    "standard_deviation_c": 2.8736
+  },
+  "finger_held": {
+    "samples": 60,
+    "minimum_c": 22.7,
+    "maximum_c": 26.6,
+    "mean_c": 24.3517,
+    "median_c": 23.9,
+    "standard_deviation_c": 1.2073
+  },
+  "mean_difference_c": 0.57,
+  "median_difference_c": 0.0,
+  "warming_stimulus_user_confirmed": true,
+  "continuous_transition_recorded": false,
+  "reference_temperature_available": false,
+  "calibration_verified": false,
+  "frame_stream_valid": true,
+  "rx_errors_first": 0,
+  "rx_errors_last": 0,
+  "rx_counter_changed_during_window": false,
+  "tx_drop_values": [
+    0
+  ],
+  "strict_capture_status": "observations_passed_calibration_pending"
+}
