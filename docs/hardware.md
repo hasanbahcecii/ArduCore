@@ -424,3 +424,27 @@ standard temperature profile 3, with no diagnostic firmware changes.
 Complete [cooling report](evidence/hardware-2026-12-05/lm35-cooling-report.json),
 [event log](evidence/hardware-2026-12-05/lm35-cooling-events.jsonl) and
 [three-window comparison](evidence/hardware-2026-12-05/lm35-three-window-comparison.json).
+
+
+## Buzzer preparation: 2026-12-05
+
+The owner reported `TMBA12A05`. No exact manufacturer match for that spelling
+was established. A manufacturer-authored Jiangsu Huawha/Huaneng specification
+for the similar `TMB12A05` describes an electromagnetic active buzzer, nominal
+5 V, maximum operating current 30 mA. This related reference is not silently
+substituted for the owner-reported marking; confirmation is pending.
+
+Arduino publishes 20 mA DC per I/O pin for Uno Rev3. The candidate 30 mA load
+is therefore planned for an external transistor driver, not direct D7 load
+current. The available transistor's exact type and supporting circuit parts
+are not yet identified. No transistor pinout or final wiring is assigned here.
+The existing buzzer firmware controls active-buzzer enable by D7 GPIO; it does
+not implement passive-buzzer timer tone.
+
+Profile 4 compiled successfully (6110 flash/759 static SRAM bytes), but has not
+been uploaded and no buzzer sound test has run. Temperature profile 3 remains
+on the board. Next: confirm the exact marking and driver components, then wire
+with power removed and perform bounded on/off checks.
+
+Sources: [manufacturer TMB12A05 specification](https://atta.szlcsc.com/upload/public/pdf/source/20241025/8A17FE04D767D19A35A06DEF9A82AB1E.pdf),
+[Arduino Uno Rev3 published specifications](https://store.arduino.cc/products/arduino-uno-rev3/).
