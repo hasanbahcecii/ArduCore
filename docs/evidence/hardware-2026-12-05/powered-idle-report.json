@@ -1,0 +1,40 @@
+{
+  "kind": "physical_hcsr04_powered_idle_trigger_grounded",
+  "started_utc": "2026-12-04T21:59:07.662766+00:00",
+  "user_setup": "User confirmed after USB-off change: VCC=5V, GND=GND, sensor TRIG moved from Uno D4 to a free GND pin; D4 and ECHO unconnected",
+  "expected_profile": 2,
+  "expected_state_after_startup": 4,
+  "expected_distance": -1,
+  "commands_sent": 0,
+  "dtr": false,
+  "rts": false,
+  "control_lines_changed_after_open": false,
+  "settle_seconds": 3,
+  "observation_seconds": 30,
+  "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+  "hardware_accuracy_verified": false,
+  "observation_complete": true,
+  "samples": 60,
+  "invalid_events": 0,
+  "startup_banner_occurrences_after_settle": 0,
+  "serial_bytes_read": 7200,
+  "elapsed_seconds": 30.046,
+  "states": [
+    4
+  ],
+  "last_telemetry": {
+    "state": 4,
+    "dist": -1.0,
+    "temp": -1.0,
+    "alarm": true,
+    "profile": 2,
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "rejected": 0,
+    "reset_flags": 0
+  },
+  "finished_utc": "2026-12-04T21:59:40.725084+00:00",
+  "expected_missing_sensor_fault_observed": true,
+  "stream_clean": true,
+  "status": "passed_for_recorded_window"
+}

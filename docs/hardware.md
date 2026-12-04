@@ -233,3 +233,28 @@ or declaring sensor stability is deferred.
 
 The board still contains distance profile 2. See the [three-wire report](evidence/hardware-2026-12-05/three-wire-report.json)
 and complete [events](evidence/hardware-2026-12-05/three-wire-events.jsonl).
+
+
+## Powered-idle HC-SR04 isolation: 2026-12-05
+
+With USB removed for the wiring change, the owner was instructed to retain
+VCC=5V/GND=GND, remove the sensor TRIG wire from Uno D4 and attach that wire to a
+free Uno GND pin. D4 and ECHO were left unconnected. The owner confirmed ready;
+pin labels, voltage and actual logic levels were not independently measured.
+The unchanged, previously verified distance firmware continued its D4 pulses
+only on an unloaded Uno pin; it could not intentionally trigger the disconnected
+sensor TRIG input. No firmware upload, serial command or control-line change
+after opening was performed for this check.
+
+After three seconds of settling, a 30-second read expected missing-echo FAULT,
+alarm=true and dist=-1. Result: **passed_for_recorded_window**; 60 valid samples, 0 malformed events and
+0 READY banners after settling. Stream clean: True. Expected FAULT throughout: True.
+
+This powered-idle window did not reproduce the failing D4-triggered three-wire
+condition. It narrows the next comparison to triggering-related wiring, module
+operation and supply behavior, without establishing a root cause or proving
+power quality. Inspect the wiring and supply under triggering before restoring
+ECHO or proceeding with distance threshold tests.
+
+Distance profile 2 remains on the board. See the [powered-idle report](evidence/hardware-2026-12-05/powered-idle-report.json)
+and complete [events](evidence/hardware-2026-12-05/powered-idle-events.jsonl).
