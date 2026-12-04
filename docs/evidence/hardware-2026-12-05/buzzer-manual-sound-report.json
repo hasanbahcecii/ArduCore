@@ -1,0 +1,14 @@
+{
+  "kind": "owner_observed_buzzer_supply_rail_test",
+  "recorded_local": "2026-12-05T01:47:13.460249+03:00",
+  "component": "TMB12A05",
+  "procedure": "User instructed to disconnect USB/remove LM35, connect marked buzzer + to 5V and other lead to GND, briefly restore USB and disconnect.",
+  "user_report": "Continuous biiiiiip sound occurred, then user disconnected USB.",
+  "status": "audible_output_confirmed_by_owner",
+  "observation_source": "User report, not microphone capture or electrical measurement",
+  "usb_disconnected_by_owner": true,
+  "gpio_d7_control_tested": false,
+  "transistor_driver_verified": false,
+  "sound_level_frequency_current_measured": false,
+  "full_system_verified": false
+}

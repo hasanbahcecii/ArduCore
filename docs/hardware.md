@@ -468,3 +468,18 @@ D7 remains unconnected to the load. Its later controlled test needs an identifie
 external transistor driver and appropriate supporting parts. The buzzer profile
 is compiled only; temperature profile 3 remains on the board. A rail-powered
 sound observation alone will not verify D7 actuation or the application profile.
+
+
+## TMB12A05 manual sound result: 2026-12-05
+
+The owner reported a continuous "biiiiiip" after the planned 5V/GND supply-rail
+connection, then disconnected USB. This confirms audible operation by owner
+observation only; it is not an independently recorded acoustic/electrical test.
+Sound level, frequency and current were not measured. No GPIO pin supplied the
+load and no firmware command controlled it, so D7 switching and the transistor
+driver remain unverified. The buzzer profile is compiled only; temperature
+profile 3 is still the last uploaded production image. USB is reported removed.
+
+Next: identify the available transistor and resistor/protection parts, then wire
+with power off for a bounded D7 on/off test. The [manual sound report](evidence/hardware-2026-12-05/buzzer-manual-sound-report.json)
+keeps this result separate from application-control validation.

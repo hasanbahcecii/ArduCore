@@ -103,7 +103,9 @@
       "previous_reported_marking": "TMBA12A05 (subsequently corrected by owner)",
       "lead_count": 2,
       "owner_reported_leads": "one long, one short",
-      "manufacturer_confirmed": false
+      "manufacturer_confirmed": false,
+      "manual_sound_status": "Continuous tone confirmed by owner at 5V supply rail, then USB disconnected",
+      "gpio_control_verified": false
     },
     {
       "component": "LCD",
