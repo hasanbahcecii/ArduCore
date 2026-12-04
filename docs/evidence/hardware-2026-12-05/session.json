@@ -186,7 +186,7 @@
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "HC-SR04 remains deferred. LM35: compare a hands-off cooling window, keep reference accuracy and thermal threshold/clearing verification pending.",
+    "HC-SR04 remains deferred. LM35 reference/stability/threshold validation remains pending after three windows. Next isolated component can be the buzzer after identifying active/passive/module type.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -683,5 +683,90 @@
       ],
       "strict_capture_status": "observations_passed_calibration_pending"
     }
-  }
+  },
+  "lm35_cooling_observation": {
+    "kind": "physical_lm35dz_hands_off_cooling_observation",
+    "started_utc": "2026-12-04T22:37:21.372590+00:00",
+    "user_setup": "User confirmed LM35DZ connected after USB-off instruction: flat marked face forward/leads down, pin1=5V,pin2=A0,pin3=GND; HC-SR04 removed. Not independently measured.",
+    "expected_profile": 3,
+    "commands_sent": 0,
+    "dtr": false,
+    "rts": false,
+    "settle_seconds": 3,
+    "observation_seconds": 30,
+    "calibration_verified": false,
+    "reference_temperature_available": false,
+    "thermal_threshold_transition_verified": false,
+    "firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
+    "manual_stimulus": "User confirmed ready after releasing the sensor and waiting approximately 30 seconds; instructed not to touch during capture.",
+    "os_tty_exclusive": true,
+    "observation_complete": true,
+    "samples": 60,
+    "valid_temperature_samples": 60,
+    "temperature_min_c": 20.4,
+    "temperature_max_c": 29.4,
+    "temperature_mean_c": 24.337,
+    "states": [
+      1
+    ],
+    "invalid_events": 0,
+    "startup_banner_occurrences_after_settle": 0,
+    "serial_bytes_read": 7260,
+    "last_telemetry": {
+      "state": 1,
+      "dist": -1.0,
+      "temp": 21.1,
+      "alarm": false,
+      "profile": 3,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rejected": 0,
+      "reset_flags": 0
+    },
+    "elapsed_seconds": 30.042,
+    "finished_utc": "2026-12-04T22:37:54.430167+00:00",
+    "stream_clean": true,
+    "all_temperature_readings_available": true,
+    "status": "observations_passed_calibration_pending",
+    "report": "lm35-cooling-report.json",
+    "events": "lm35-cooling-events.jsonl",
+    "events_sha256": "62a1dda37ac90e6f9fdc7ad25e2a12801028c5178429509d42248895ba7f089c",
+    "comparison": {
+      "initial": {
+        "samples": 60,
+        "min_c": 18.6,
+        "max_c": 31.2,
+        "mean_c": 23.7817,
+        "median_c": 23.9,
+        "standard_deviation_c": 2.8736
+      },
+      "finger_held": {
+        "samples": 60,
+        "min_c": 22.7,
+        "max_c": 26.6,
+        "mean_c": 24.3517,
+        "median_c": 23.9,
+        "standard_deviation_c": 1.2073
+      },
+      "hands_off": {
+        "samples": 60,
+        "min_c": 20.4,
+        "max_c": 29.4,
+        "mean_c": 24.3367,
+        "median_c": 24.200000000000003,
+        "standard_deviation_c": 2.4695
+      },
+      "held_minus_initial_mean_c": 0.57,
+      "hands_off_minus_held_mean_c": -0.015,
+      "continuous_transition_recorded": false,
+      "calibration_verified": false,
+      "thresholds_verified": false,
+      "strict_capture_status": "observations_passed_calibration_pending",
+      "rx_first": 0,
+      "rx_last": 0,
+      "rx_counter_changed": false,
+      "frame_stream_valid": true
+    }
+  },
+  "lm35_stage_disposition": "Three initial observation windows recorded; absolute calibration, a convincing thermal response and 35/33 C threshold transitions are not verified. No further thermal trial is required before choosing the next component."
 }

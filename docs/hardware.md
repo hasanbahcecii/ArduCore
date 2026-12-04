@@ -388,3 +388,39 @@ of the deferred HC-SR04 diagnosis.
 Complete [report](evidence/hardware-2026-12-05/lm35-warming-report.json),
 [events](evidence/hardware-2026-12-05/lm35-warming-events.jsonl) and
 [comparison](evidence/hardware-2026-12-05/lm35-warming-comparison.json).
+
+
+## LM35DZ hands-off observation and stage summary: 2026-12-05
+
+The owner confirmed ready after being asked to release the plastic body and wait
+30 seconds; actual release/contact timing was not independently measured. A
+separate settled 30-second profile-3 read used no commands or firmware changes,
+fixed requested control lines and Linux TIOCEXCL.
+
+Strict capture status: **observations_passed_calibration_pending**; samples: 60; malformed events: 0; READY occurrences
+after settling: 0. RX counter first/last: 0/0, changed during window: False.
+
+| Window | Samples | Range (C) | Mean (C) | Median (C) | Standard deviation (C) |
+| --- | --- | --- | --- | --- | --- |
+| Initial | 60 | 18.6..31.2 | 23.7817 | 23.9000 | 2.8736 |
+| Finger held | 60 | 22.7..26.6 | 24.3517 | 23.9000 | 1.2073 |
+| Hands off | 60 | 20.4..29.4 | 24.3367 | 24.2000 | 2.4695 |
+
+Held-minus-initial mean: 0.57 C; hands-off-minus-held mean: -0.015 C.
+
+These are separate windows with owner-reported stimuli, not a continuously
+recorded controlled temperature ramp. Available plausible numbers and mean
+changes do not establish calibration, room temperature or a convincing sensor
+thermal response in the presence of the initial variation. No reference
+thermometer/AVcc measurement or 35 C entry/33 C clearing transition was captured.
+The first window's nonzero initial RX count remains documented separately;
+its raw failed strict criterion has not been overwritten.
+
+This completes the three initial LM35 observation windows. Further accuracy,
+stability and threshold checks remain pending; they do not block moving to the
+next isolated component. HC-SR04 remains deferred. The board still contains
+standard temperature profile 3, with no diagnostic firmware changes.
+
+Complete [cooling report](evidence/hardware-2026-12-05/lm35-cooling-report.json),
+[event log](evidence/hardware-2026-12-05/lm35-cooling-events.jsonl) and
+[three-window comparison](evidence/hardware-2026-12-05/lm35-three-window-comparison.json).

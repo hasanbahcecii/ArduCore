@@ -78,7 +78,9 @@ simulated/replayed observations do not establish electrical behavior.
 
 Physical checks started on 2026-12-05; see docs/hardware.md. One UART session
 passed; HC-SR04 stream/reset diagnosis is unresolved and was deferred at the
-owner's request. Next is isolated LM35 validation; preparation alone is not a pass.
+owner's request. Three LM35 observation windows are now recorded; calibration and thermal
+thresholds remain unverified. Continue to the next isolated component after
+identifying its electrical type; no full hardware pass is implied.
 Continue docs/bench-testing.md one component at a time. Confirm PWM
 waveform/endpoints, ADC reference/accuracy, sensor-loss behavior, integrated power
 and watchdog/bootloader recovery. The historical v0.8 software baseline did not

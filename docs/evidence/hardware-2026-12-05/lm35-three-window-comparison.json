@@ -1,0 +1,36 @@
+{
+  "initial": {
+    "samples": 60,
+    "min_c": 18.6,
+    "max_c": 31.2,
+    "mean_c": 23.7817,
+    "median_c": 23.9,
+    "standard_deviation_c": 2.8736
+  },
+  "finger_held": {
+    "samples": 60,
+    "min_c": 22.7,
+    "max_c": 26.6,
+    "mean_c": 24.3517,
+    "median_c": 23.9,
+    "standard_deviation_c": 1.2073
+  },
+  "hands_off": {
+    "samples": 60,
+    "min_c": 20.4,
+    "max_c": 29.4,
+    "mean_c": 24.3367,
+    "median_c": 24.200000000000003,
+    "standard_deviation_c": 2.4695
+  },
+  "held_minus_initial_mean_c": 0.57,
+  "hands_off_minus_held_mean_c": -0.015,
+  "continuous_transition_recorded": false,
+  "calibration_verified": false,
+  "thresholds_verified": false,
+  "strict_capture_status": "observations_passed_calibration_pending",
+  "rx_first": 0,
+  "rx_last": 0,
+  "rx_counter_changed": false,
+  "frame_stream_valid": true
+}
