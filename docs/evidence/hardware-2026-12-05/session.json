@@ -198,5 +198,16 @@
     "cpu_quota_cores": 1,
     "memory_limit_bytes": 1610612736,
     "gpu_used": false
+  },
+  "distance_reference_observation": {
+    "source": "user",
+    "target": "laptop",
+    "approximate_distance_cm": 10,
+    "measured_reference": false,
+    "observed_sensor_cm": [
+      10.4,
+      10.4
+    ],
+    "interpretation": "Two samples are consistent with the approximate user-reported target; not an accuracy calibration or stream-stability pass."
   }
 }

@@ -79,8 +79,10 @@ repeated-start/long-duration reliability.
 
 Distance profile 2 was compiled (7258 flash/763 static SRAM bytes), written and
 fully verified with avrdude 7.1. A settled passive read captured two 10.4 cm
-samples with ALARM=true/state=3 and error/drop counters zero, then a malformed
-line containing a new READY startup banner inside truncated telemetry. A board
+samples with ALARM=true/state=3 and error/drop counters zero. The user subsequently
+confirmed a laptop approximately 10 cm in front of the sensor, consistent with
+those two readings; this was not a measured calibration reference was reported. A malformed
+line then contained a new READY startup banner inside truncated telemetry. A board
 restart is a possibility, but power, watchdog and host reset causes were not
 measured or distinguished. That observation failed the stream check: it is not
 a sensor test pass, calibration or threshold verification. Another attempt exhausted its bounded
