@@ -1,0 +1,202 @@
+{
+  "kind": "physical_uno_session",
+  "schema_version": 1,
+  "session_date_local": "2026-12-05",
+  "timezone": "Europe/Istanbul",
+  "recorded_local": "2026-12-05T00:28:56.080225+03:00",
+  "firmware_source_commit": "f99317f851e27cb536eec4a1605229fc9ef45ef7",
+  "board": {
+    "user_identification": "Arduino Uno",
+    "usb_vid_pid": "1a86:7523",
+    "usb_bridge": "CH340",
+    "device_signature": "0x1e950f",
+    "port": "/dev/ttyUSB0"
+  },
+  "connections": {
+    "confirmed_by": "user, not electrically measured",
+    "usb_power": true,
+    "external_power_reported": false,
+    "sensor": "HC-SR04",
+    "vcc": "5V",
+    "gnd": "GND",
+    "trig": "D4",
+    "echo": "D6"
+  },
+  "tools": {
+    "arduino_cli": "1.5.1",
+    "avr_core": "1.8.6",
+    "fqbn": "arduino:avr:uno",
+    "successful_flash_tool": "system avrdude 7.1"
+  },
+  "flash": {
+    "uart": {
+      "bytes": 5792,
+      "static_sram_bytes": 759,
+      "sha256": "d0d6899238b2e68dd0f5fe508a834c046f05e52fcca98d61ddfaa6a470cd74c3",
+      "verified": true,
+      "verification": "Separate avrdude 7.1 flash comparison completed for all 5792 bytes."
+    },
+    "distance": {
+      "bytes": 7258,
+      "static_sram_bytes": 763,
+      "sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+      "verified": true,
+      "verification": "Direct avrdude 7.1 flash write and full 7258-byte verification completed."
+    }
+  },
+  "uart": {
+    "status": "passed_for_recorded_run",
+    "checks": 14,
+    "samples": 22,
+    "duration_scope": "One approximately 13-second session; not a longevity or repeated-start reliability certification.",
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "startup_invalid_events": 0,
+    "periodic_interval_seconds_min": 0.5019,
+    "periodic_interval_seconds_max": 0.5023,
+    "report": "uart-report.json",
+    "events": "uart-events.jsonl",
+    "events_sha256": "037f8f515b43033ea2374fa93146aaf1e35183ba1a2bcee24e898d8e56e2f495"
+  },
+  "uart_attempts": [
+    {
+      "id": "uart-check-20261204-211314",
+      "status": "failed",
+      "error": "Unexpected UART loss",
+      "samples": 19,
+      "checks_recorded": 13,
+      "last_telemetry": {
+        "state": 0,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 2,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      },
+      "report_sha256": "06b5a2f92f8e699edc4ab8262d3ec32a566b6a5a545112d5992793d1d08b7ce4"
+    },
+    {
+      "id": "uart-check-20261204-211451",
+      "status": "failed",
+      "error": "Insufficient periodic telemetry",
+      "samples": 3,
+      "checks_recorded": 0,
+      "last_telemetry": {
+        "state": 1,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      },
+      "report_sha256": "69c655fec35c887c71202ffe9da9cca0855d14372d13c2f5392071d210283aa5"
+    },
+    {
+      "id": "uart-check-20261204-211522",
+      "status": "failed",
+      "error": "Malformed telemetry: {'reason': 'Line exceeded size limit'}",
+      "samples": 0,
+      "checks_recorded": 0,
+      "last_telemetry": null,
+      "report_sha256": "7484f2b266658d9fe828d3a4c7c8bf1acc8a26b9eedcda650ecc123f391a6540"
+    },
+    {
+      "id": "uart-check-20261204-211801",
+      "status": "failed",
+      "error": "Malformed telemetry: {'reason': 'Line exceeded size limit'}",
+      "samples": 0,
+      "checks_recorded": 0,
+      "last_telemetry": null,
+      "report_sha256": "22a24608e7881ad7e7e42d2958644c5f61691ae88d125329174f06c2721660d7"
+    },
+    {
+      "id": "uart-check-20261204-212044",
+      "status": "failed",
+      "error": "Malformed telemetry: {'reason': 'Line exceeded size limit'}",
+      "samples": 0,
+      "checks_recorded": 0,
+      "last_telemetry": null,
+      "report_sha256": "2d2486f2906a9e3a04e8d27aa582fa1ab1e40af2e9d881785e0bdf2212472103"
+    },
+    {
+      "id": "uart-check-20261204-212219",
+      "status": "passed",
+      "error": null,
+      "samples": 22,
+      "checks_recorded": 14,
+      "last_telemetry": {
+        "state": 0,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      },
+      "report_sha256": "282e63bcaca7025207e49f2495cff2fec463911e9fad7083c1be06450a0168ee"
+    }
+  ],
+  "distance_observations": [
+    {
+      "id": "distance-observe-20261204-212441",
+      "status": "failed",
+      "error": "Read budget exceeded",
+      "samples": 0,
+      "valid_distance_samples": 0,
+      "distance_min_cm": null,
+      "distance_max_cm": null
+    },
+    {
+      "id": "distance-observe-20261204-212548",
+      "status": "failed",
+      "error": "Malformed data after valid telemetry began",
+      "samples": 2,
+      "valid_distance_samples": 2,
+      "distance_min_cm": 10.4,
+      "distance_max_cm": 10.4
+    }
+  ],
+  "tooling_issues": [
+    {
+      "tool": "bundled avrdude 8.0-arduino.1",
+      "observed": "UART writes completed but readback lost synchronization; later distance write also lost synchronization.",
+      "resolution": "Used /usr/bin/avrdude 7.1 directly, retaining flash verification. No universal version defect or root cause is established."
+    },
+    {
+      "tool": "Arduino CLI upload-property override",
+      "observed": "Requested tools.avrdude paths did not replace the executable in the printed command; it still invoked bundled avrdude 8.",
+      "resolution": "Used direct explicit avrdude 7.1 command, not global configuration changes."
+    },
+    {
+      "tool": "serial startup",
+      "observed": "Earlier opens produced fragments, and an initial 3.5-second window collected too few samples; USB power cycle and startup/decoder adjustments preceded one clean run.",
+      "resolution": "Recorded failures separately; did not infer causality or declare general startup reliability."
+    }
+  ],
+  "current_firmware_profile": "distance (2)",
+  "distance_calibration_verified": false,
+  "distance_thresholds_verified": false,
+  "full_system_hardware_verified": false,
+  "pending": [
+    "Investigate a READY banner embedded in a truncated distance telemetry line; distinguish board restart/power/watchdog/serial reset causes before passing sensor stability. Repeat with a measured flat target.",
+    "Physical near/far threshold sweep and latched-fault recovery.",
+    "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
+  ],
+  "resources": {
+    "cpu_affinity": [
+      11
+    ],
+    "nice": 19,
+    "cpu_quota_cores": 1,
+    "memory_limit_bytes": 1610612736,
+    "gpu_used": false
+  }
+}

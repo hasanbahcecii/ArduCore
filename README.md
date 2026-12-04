@@ -9,8 +9,9 @@ commands and receives JSON lines. Future STM32 migration is a learning goal.
 This release repairs parsing, alarm transitions, sensor freshness, output
 consistency and communication overload handling. It retains the portable
 application core and watchdog, adds isolated build profiles and a Python host console, and
-replaces Servo/analogRead with register-level Timer1/ADC drivers. Hardware
-behavior has not been verified; this is not a production-readiness claim.
+replaces Servo/analogRead with register-level Timer1/ADC drivers. Full-system hardware
+behavior has not been verified; limited physical checks are recorded in
+[hardware validation](docs/hardware.md). This is not a production-readiness claim.
 
 - UART: register-level USART0 RX/TX interrupts, 9600 baud, 8N1.
 - Distance: pin-change ISR, atomic consumption, 30 ms echo deadline and 300 ms

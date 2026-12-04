@@ -1,0 +1,49 @@
+{
+  "complete": true,
+  "total_event_rows": 3,
+  "full_local_log_sha256": "17086a76075b5b3960a18b8b6be4bc878809bb0643e6ae36c7e44846fcc65a98",
+  "first_rows": [
+    {
+      "time": "2026-12-04T21:25:52.421660+00:00",
+      "type": "telemetry",
+      "data": {
+        "state": 3,
+        "dist": 10.4,
+        "temp": -1.0,
+        "alarm": true,
+        "profile": 2,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      },
+      "elapsed_seconds": 3.719
+    },
+    {
+      "time": "2026-12-04T21:25:52.924072+00:00",
+      "type": "telemetry",
+      "data": {
+        "state": 3,
+        "dist": 10.4,
+        "temp": -1.0,
+        "alarm": true,
+        "profile": 2,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      },
+      "elapsed_seconds": 4.2214
+    },
+    {
+      "time": "2026-12-04T21:25:53.326079+00:00",
+      "type": "invalid",
+      "data": {
+        "reason": "Expecting ',' delimiter: line 1 column 22 (char 21)",
+        "raw": "b'{\"state\":3,\"dist\":104ArduCore v0.8 READY'"
+      },
+      "elapsed_seconds": 4.6234
+    }
+  ],
+  "last_rows": []
+}

@@ -1,0 +1,193 @@
+{
+  "kind": "physical_uno_uart_check",
+  "status": "passed",
+  "port": "/dev/serial/by-id/usb-1a86_USB2.0-Ser_-if00-port0",
+  "profile": 1,
+  "checks": [
+    {
+      "name": "boot_auto_and_disabled_sensors",
+      "status": "passed",
+      "samples": 8
+    },
+    {
+      "name": "periodic_telemetry",
+      "status": "passed"
+    },
+    {
+      "name": "mode_0",
+      "status": "passed",
+      "telemetry": {
+        "state": 0,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "mode_1",
+      "status": "passed",
+      "telemetry": {
+        "state": 1,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "mode_2",
+      "status": "passed",
+      "telemetry": {
+        "state": 2,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "mode_3",
+      "status": "passed",
+      "telemetry": {
+        "state": 3,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": true,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "mode_0",
+      "status": "passed",
+      "telemetry": {
+        "state": 0,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "reset_to_auto",
+      "status": "passed",
+      "telemetry": {
+        "state": 1,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "status_request_telemetry_observed",
+      "status": "passed",
+      "note": "Protocol has no separate ACK"
+    },
+    {
+      "name": "bad_checksum_does_not_change_mode",
+      "status": "passed"
+    },
+    {
+      "name": "mode_2",
+      "status": "passed",
+      "telemetry": {
+        "state": 2,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "mode_0",
+      "status": "passed",
+      "telemetry": {
+        "state": 0,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    },
+    {
+      "name": "uart_error_and_drop_counters_zero",
+      "status": "passed"
+    },
+    {
+      "name": "mode_0",
+      "status": "passed",
+      "telemetry": {
+        "state": 0,
+        "dist": -1.0,
+        "temp": -1.0,
+        "alarm": false,
+        "profile": 1,
+        "rx_errors": 0,
+        "tx_dropped": 0,
+        "rejected": 0,
+        "reset_flags": 0
+      }
+    }
+  ],
+  "sensor_measurements_tested": false,
+  "started_utc": "2026-12-04T21:22:19.026003+00:00",
+  "firmware_hex_sha256": "d0d6899238b2e68dd0f5fe508a834c046f05e52fcca98d61ddfaa6a470cd74c3",
+  "periodic_interval_seconds": [
+    0.5021,
+    0.502,
+    0.5019,
+    0.5022,
+    0.502,
+    0.5023,
+    0.5021
+  ],
+  "cleanup": "idle_confirmed",
+  "startup_invalid_events": 0,
+  "serial_bytes_read": 2682,
+  "samples": 22,
+  "last_telemetry": {
+    "state": 0,
+    "dist": -1.0,
+    "temp": -1.0,
+    "alarm": false,
+    "profile": 1,
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "rejected": 0,
+    "reset_flags": 0
+  },
+  "finished_utc": "2026-12-04T21:22:32.114044+00:00"
+}

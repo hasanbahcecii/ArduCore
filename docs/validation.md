@@ -4,6 +4,10 @@ Date: 2026-11-08. No physical serial device was opened. No hardware test or
 firmware upload was performed. v0.7 and v0.6 evidence is preserved separately
 in v0.7-validation.md and baseline-validation.md; those are historical records.
 
+This file is the historical software-only baseline. Later physical board checks
+are recorded separately in [hardware.md](hardware.md#physical-session-2026-12-05-europeistanbul)
+and do not retroactively turn simulated checks into hardware evidence.
+
 ## Uno builds: all six profiles
 
 CLI 1.5.1, AVR Core 1.8.6, arduino:avr:uno, --warnings all. No Servo library.

@@ -1,7 +1,9 @@
 # Hardware and peripheral ownership
 
-Target: Arduino Uno R3, ATmega328P at 16 MHz. No attached hardware was accessed,
-no firmware was uploaded, and no electrical or actuator tests were performed.
+Target: Arduino Uno R3, ATmega328P at 16 MHz. The original software baseline
+used no attached hardware. Physical validation started on 2026-12-05; its limited
+results are recorded below. Full-system electrical and actuator validation remains
+pending.
 
 | Component | Uno pin | Current implementation |
 | --- | --- | --- |
@@ -49,3 +51,46 @@ Default servo pulses are 1000..2000 us and can be changed at compile time within
 500..2500 us; neither the defaults nor accepted bounds are physical calibration.
 Changing from v0.7's Servo library endpoints is intentional. See bench-testing.md
 for isolated profiles and the future measurement/connection sequence.
+
+
+## Physical session: 2026-12-05 (Europe/Istanbul)
+
+A user-identified Uno with a CH340 USB bridge and an HC-SR04 was connected.
+The user confirmed 5V/GND/TRIG=D4/ECHO=D6; wiring and supply voltage were not
+independently measured. The bootloader reported signature 0x1e950f. No external
+power, servo or buzzer was reported connected. This is partial hardware evidence.
+
+UART profile 1 was compiled with CLI 1.5.1/core 1.8.6 (5792 bytes flash, 759 bytes
+static SRAM). System avrdude 7.1 verified all 5792 flash bytes. One clean physical
+session passed 14 checks with 22 valid samples: startup AUTO, disabled readings
+at -1, periodic telemetry, IDLE/AUTO/MANUAL/ALARM transitions, logical RESET to
+AUTO, status-request telemetry, rejection of a bad-checksum mode frame and a
+subsequent valid command. Final IDLE was observed. RX errors, TX drops and startup
+invalid-event count were all zero in this run; periodic sample intervals were
+0.5019..0.5023 seconds. A sent frame is not an ACK; subsequent telemetry supplies
+the observation. The RESET command changes application mode, not MCU power.
+
+Earlier attempts are retained: one had a stable pre-existing RX error count of
+two; another used an insufficient 3.5-second startup window; other opens saw
+incomplete fragments. A USB power cycle and startup/decoder changes preceded the
+clean run. Its zero startup-invalid count means no malformed bytes were ignored
+in the passing run. These observations do not establish the root cause or prove
+repeated-start/long-duration reliability.
+
+Distance profile 2 was compiled (7258 flash/763 static SRAM bytes), written and
+fully verified with avrdude 7.1. A settled passive read captured two 10.4 cm
+samples with ALARM=true/state=3 and error/drop counters zero, then a malformed
+line containing a new READY startup banner inside truncated telemetry. A board
+restart is a possibility, but power, watchdog and host reset causes were not
+measured or distinguished. That observation failed the stream check: it is not
+a sensor test pass, calibration or threshold verification. Another attempt exhausted its bounded
+read budget without valid telemetry. No serial mode commands were sent during
+these distance observations. The board currently contains distance profile 2.
+
+Machine-readable [session evidence](evidence/hardware-2026-12-05/session.json)
+includes firmware hashes and unsuccessful attempts; the complete passing UART
+[event log](evidence/hardware-2026-12-05/uart-events.jsonl) is retained. Large failed
+distance logs have explicitly labeled bounded excerpts and full local-log hashes.
+Known-distance targets, threshold sweeps, loss/recovery, other components and the
+final integrated system remain pending. No actuator, voltage, PWM waveform or
+mechanical accuracy claim follows from these checks.

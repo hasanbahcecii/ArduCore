@@ -1,7 +1,10 @@
-# Staged hardware test guide (not executed)
+# Staged hardware test guide
 
-The v0.8 software work does not require a connected board. All steps below are
-for a later hardware session. Compilation alone never uploads firmware.
+The original v0.8 software work used no connected board. Physical tests started
+on 2026-12-05: see [recorded scope and results](hardware.md#physical-session-2026-12-05-europeistanbul).
+UART has one passing recorded run; the distance stream check is incomplete/failed,
+and all remaining component/integration steps are pending. Compilation alone
+never uploads firmware.
 
 ## Profiles for limited wiring
 
@@ -123,3 +126,26 @@ No automatic sweep or actuator command runs on the host without user action.
 [bench-assistant.md](bench-assistant.md) describes a profile-aware serial helper
 that records the sequence and leaves manual physical checks pending. It can
 already be exercised on all six simulator profiles without connecting a board.
+
+
+## Observed upload-tool issue in the first physical session
+
+The bundled avrdude 8.0-arduino.1 lost synchronization during UART readback and a
+later distance write on the tested Uno/CH340 combination. This does not establish
+a defect affecting all boards or installations. System avrdude 7.1 successfully
+verified the UART image and wrote/verified the distance image. CLI upload-property
+path overrides still printed the bundled executable, so the successful fallback
+called the system tool directly. The global tool installation was not changed.
+
+For this already identified Uno/ATmega328P at 115200 baud, with PORT and BUILD set
+to the confirmed physical port and selected profile build directory:
+
+```sh
+/usr/bin/avrdude -C /etc/avrdude.conf -p atmega328p -c arduino \
+  -P "$PORT" -b 115200 -D -U "flash:w:$BUILD/arducore.ino.hex:i"
+```
+
+Keep the default readback verification enabled and require its final verified
+byte count. No fuse or bootloader write was used in this session. Bootloader wait
+and serial startup bytes must be recorded separately from an established valid
+telemetry stream; malformed data after valid telemetry remains a failed check.

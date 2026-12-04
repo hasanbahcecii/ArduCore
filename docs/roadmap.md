@@ -74,11 +74,14 @@ simulated/replayed observations do not establish electrical behavior.
 - Saved report/batch comparison in CLI and Tk, with plan/artifact identity checks.
 - CI stores journals and runs a short six-profile stress matrix and boundary sweep.
 
-## Next: deferred hardware validation
+## In progress: staged hardware validation
 
-Execute docs/bench-testing.md only in a later hardware session. Confirm PWM
+Physical checks started on 2026-12-05; see docs/hardware.md. One UART session
+passed; distance stream integrity and measured-target checks still need work.
+Continue docs/bench-testing.md one component at a time. Confirm PWM
 waveform/endpoints, ADC reference/accuracy, sensor-loss behavior, integrated power
-and watchdog/bootloader recovery. No connected device was accessed for v0.8.
+and watchdog/bootloader recovery. The historical v0.8 software baseline did not
+use connected devices; the later partial hardware evidence is kept separate.
 Separate tests do not replace a final all-components system test.
 
 ## Future portability and extensions
