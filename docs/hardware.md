@@ -258,3 +258,48 @@ ECHO or proceeding with distance threshold tests.
 
 Distance profile 2 remains on the board. See the [powered-idle report](evidence/hardware-2026-12-05/powered-idle-report.json)
 and complete [events](evidence/hardware-2026-12-05/powered-idle-events.jsonl).
+
+
+## HC-SR04 software diagnostics and deferral: 2026-12-05
+
+The owner asked to proceed without a wiring photograph and explicitly confirmed
+ECHO=D6 connected. The full-connection recheck must not be treated as an
+ECHO-disconnected test: the inherited helper expected missing echo, which was
+not applicable. Its 57 samples still contained 3 malformed events and one READY
+occurrence, so the independent stream-integrity failure remains recorded.
+Earlier setup labels were based on the owner's ready responses to instructions,
+not independent wiring measurements; no stronger wiring inference is made.
+
+Temporary workspace-only firmware variants were then built, uploaded and flash
+verified without editing the production repository firmware:
+
+| Diagnostic | Samples / 30 seconds | Malformed / READY | Recorded result |
+| --- | --- | --- | --- |
+| Echo interrupt disabled, original D4 pulses retained | 60 | 0 / 0 | Clean unavailable-reading FAULT; intentionally no distance capture |
+| Echo IRQ enabled with D6 input pull-up | 52 | 7 / 2 | Failure remained; not adopted as a fix |
+| Original capture plus IRQ/uptime/SRAM boot counters | 59 | 1 / 1 | Uptime regressed once; observed boot sequences 14,15 |
+| Same counters with Linux TIOCEXCL port exclusion | 55 | 4 / 3 | Uptime regressed three times; observed boot sequences 48,49,51,52 |
+
+The counter samples advanced by about ten IRQs per 500 ms during normal periods
+(approximately 20 IRQs/second); these observations do not demonstrate an interrupt
+storm. Uptime regressions, boot-sequence changes and new startup banners support
+repeated application starts. The SRAM marker is not power-persistent and does
+not identify watchdog, brownout or external-reset causes. Zero reset_flags is
+also inconclusive because a bootloader can clear MCUSR. TIOCEXCL excluded new
+ordinary-user opens during that window, rather than relying only on pyserial's
+advisory flock; the failure still occurred. None of these comparisons establishes
+a final hardware or firmware root cause, and none is a completed sensor accuracy
+or threshold test.
+
+The owner then explicitly requested stopping HC-SR04 diagnosis and moving to
+another sensor. HC-SR04 remains **unresolved/deferred**, not passed. The temporary
+variants were removed from the board by writing the unchanged production
+**temperature profile 3**, with all 6402 bytes verified using avrdude 7.1. This
+is preparation for LM35 only: no connected-temperature-sensor validation was
+performed, and any floating A0 reading is not a temperature measurement.
+
+Current next step: identify the actual LM35 package/pinout, connect it with USB
+power removed and test temperature profile 3. No further HC-SR04 diagnostics are
+scheduled without another request. Diagnostic reports/events and exact source
+changes are indexed in [session.json](evidence/hardware-2026-12-05/session.json)
+and [diagnostic-variants.json](evidence/hardware-2026-12-05/diagnostic-variants.json).

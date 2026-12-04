@@ -77,7 +77,8 @@ simulated/replayed observations do not establish electrical behavior.
 ## In progress: staged hardware validation
 
 Physical checks started on 2026-12-05; see docs/hardware.md. One UART session
-passed; distance stream integrity and measured-target checks still need work.
+passed; HC-SR04 stream/reset diagnosis is unresolved and was deferred at the
+owner's request. Next is isolated LM35 validation; preparation alone is not a pass.
 Continue docs/bench-testing.md one component at a time. Confirm PWM
 waveform/endpoints, ADC reference/accuracy, sensor-loss behavior, integrated power
 and watchdog/bootloader recovery. The historical v0.8 software baseline did not
@@ -92,8 +93,8 @@ and [structured stock record](component-inventory.json). PIR, DC motor/transisto
 LDR, joystick, IR remote, potentiometer, I2C LCD, LED and application buttons are
 available according to the owner but not integrated. Timer-driven buzzer tone
 also remains a proposed extension, distinct from the existing GPIO driver.
-Complete the current sensor/power/reset isolation and staged validation before
-expanding the scope. Review resource conflicts before planning simultaneous Uno
+The owner deferred HC-SR04 diagnosis and selected another existing sensor
+profile, LM35. Additional feature integration still requires a separate scope. Review resource conflicts before planning simultaneous Uno
 integration; no additional feature or physical-test completion is implied here.
 
 ## Future portability and extensions

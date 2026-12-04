@@ -1,0 +1,27 @@
+{
+  "irq-disabled": {
+    "change": "Only disable PCIE2 at setup; preserve normal D4 triggering.",
+    "original_sketch_sha256": "782514a994ebba59d23e135dc4d8729837f2048cab7db71522675320cff0a9a7",
+    "diagnostic_sketch_sha256": "f15ef41d5ea7ff5e5395021a5456bff12a009f03ba391d643da644f8dcc4e72c",
+    "diagnostic_only": true,
+    "source_diff": "--- production/arducore.ino\n+++ irq-disabled/arducore.ino\n@@ -130,7 +130,7 @@\n #if ARDUCORE_DISTANCE\n   PCIFR = _BV(PCIF2);\n   PCMSK2 = _BV(PCINT22);\n-  PCICR |= _BV(PCIE2);\n+  PCICR &= ~_BV(PCIE2); // Temporary diagnostic: keep D4 pulses, disable echo IRQ.\n #endif\n   uart::begin();\n   static const char banner[] = \"ArduCore v0.8 READY\\r\\n\";\n"
+  },
+  "echo-pullup": {
+    "change": "Only INPUT to INPUT_PULLUP on echo D6; preserve echo IRQ and D4 pulses.",
+    "original_sketch_sha256": "782514a994ebba59d23e135dc4d8729837f2048cab7db71522675320cff0a9a7",
+    "diagnostic_sketch_sha256": "5be7cc256ab65b555a5b4632d18c63da13a2b8d7ad8cfbeebaa425870c73b2a9",
+    "diagnostic_only": true,
+    "source_diff": "--- production/arducore.ino\n+++ echo-pullup/arducore.ino\n@@ -113,7 +113,7 @@\n #if ARDUCORE_DISTANCE\n   pinMode(TRIG_PIN, OUTPUT);\n   digitalWrite(TRIG_PIN, LOW);\n-  pinMode(ECHO_PIN, INPUT);\n+  pinMode(ECHO_PIN, INPUT_PULLUP); // Temporary diagnostic input bias; echo IRQ remains enabled.\n #endif\n #if ARDUCORE_BUZZER\n   pinMode(BUZZER_PIN, OUTPUT);\n"
+  },
+  "irq-counters": {
+    "diagnostic_only": true,
+    "changes": [
+      "Saturating PCINT2 count",
+      "SRAM noinit magic + boot sequence (not persistent over power loss)",
+      "Telemetry up/irq/boot fields; 192-byte formatting buffer, below 191-byte UART payload limit for distance profile"
+    ],
+    "original_sketch_sha256": "782514a994ebba59d23e135dc4d8729837f2048cab7db71522675320cff0a9a7",
+    "diagnostic_sketch_sha256": "831b3aa8f07de667ea68f4acf9973cb47f59ed66eb099a245805fe87fce0f4cc",
+    "source_diff": "--- production/arducore.ino\n+++ irq-counters/arducore.ino\n@@ -10,6 +10,9 @@\n #include \"src/drivers/UartAvr.h\"\n #include \"src/drivers/WatchdogAvr.h\"\n \n+uint16_t diagMagic __attribute__((section(\".noinit\")));\n+uint8_t diagBoot __attribute__((section(\".noinit\")));\n+volatile uint16_t diagIrqs = 0;\n static const uint8_t TRIG_PIN = 4, ECHO_PIN = 6, BUZZER_PIN = 7;\n EchoCapture echoCapture;\n DistanceReading distanceReading;\n@@ -24,6 +27,7 @@\n \n #if ARDUCORE_DISTANCE\n ISR(PCINT2_vect) {\n+  if (diagIrqs != UINT16_MAX) ++diagIrqs;\n   echoCapture.edge((PIND & _BV(PD6)) != 0, micros());\n }\n \n@@ -96,20 +100,25 @@\n void sendTelemetry(uint32_t now) {\n   const int16_t dist = telemetryTenths(distanceReading.value(now));\n   const int16_t temp = telemetryTenths(temperature.value(now));\n-  char line[176];\n+  uint16_t irqCountSnapshot;\n+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { irqCountSnapshot = diagIrqs; }\n+  char line[192];\n   const int length = snprintf(line, sizeof line,\n       \"{\\\"state\\\":%u,\\\"dist\\\":%d.%u,\\\"temp\\\":%d.%u,\\\"alarm\\\":%s,\"\n-      \"\\\"profile\\\":%u,\\\"rx_errors\\\":%u,\\\"tx_dropped\\\":%u,\\\"rejected\\\":%u,\\\"reset_flags\\\":%u}\\r\\n\",\n+      \"\\\"profile\\\":%u,\\\"rx_errors\\\":%u,\\\"tx_dropped\\\":%u,\\\"rejected\\\":%u,\\\"reset_flags\\\":%u,\\\"up\\\":%lu,\\\"irq\\\":%u,\\\"boot\\\":%u}\\r\\n\",\n       static_cast<unsigned>(systemCore.state()), dist / 10,\n       static_cast<unsigned>(abs(dist % 10)), temp / 10,\n       static_cast<unsigned>(abs(temp % 10)), systemCore.alarm() ? \"true\" : \"false\",\n       static_cast<unsigned>(ARDUCORE_PROFILE), static_cast<unsigned>(uart::errors()), static_cast<unsigned>(txDropped),\n-      static_cast<unsigned>(rejected), static_cast<unsigned>(resetFlags));\n+      static_cast<unsigned>(rejected), static_cast<unsigned>(resetFlags),\n+      static_cast<unsigned long>(now), static_cast<unsigned>(irqCountSnapshot), static_cast<unsigned>(diagBoot));\n   if (length < 0 || static_cast<size_t>(length) >= sizeof line ||\n       !uart::send(line, static_cast<size_t>(length))) countSaturating(txDropped);\n }\n \n void setup() {\n+  if (diagMagic != 0xA65C) { diagMagic = 0xA65C; diagBoot = 0; }\n+  if (diagBoot != 255) ++diagBoot;\n #if ARDUCORE_DISTANCE\n   pinMode(TRIG_PIN, OUTPUT);\n   digitalWrite(TRIG_PIN, LOW);\n"
+  }
+}

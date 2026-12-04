@@ -181,12 +181,12 @@
       "resolution": "Recorded failures separately; did not infer causality or declare general startup reliability."
     }
   ],
-  "current_firmware_profile": "distance (2), written and fully verified for USB-only isolation",
+  "current_firmware_profile": "temperature (3), standard production image; diagnostic variants removed",
   "distance_calibration_verified": false,
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "Powered sensor with grounded TRIG was clean in this window, whereas the D4-triggered condition failed; inspect trigger wiring/module and supply under triggering before restoring ECHO.",
+    "HC-SR04 unresolved and deferred by user; resume only on request. Proceed with LM35 package/pin identification and isolated temperature checks.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -456,5 +456,87 @@
     "events": "powered-idle-events.jsonl",
     "events_sha256": "bfc7b71e4a868cb8b801684e0dccdc0580e58eef3a34d72addd0e0ac89946c66",
     "setup_source": "User confirmed ready after the USB-off TRIG-to-GND change; physical connections and voltage were not independently measured."
+  },
+  "hcsr04_software_diagnostics": {
+    "full_connection_explicitly_confirmed_by_user": true,
+    "photograph_requirement_dropped_at_user_request": true,
+    "reports": {
+      "full-recheck": {
+        "report": "diagnostic-full-recheck-report.json",
+        "events": "diagnostic-full-recheck-events.jsonl",
+        "events_sha256": "94b0293249dfaec70d6264a826ad59a0927c5f83ef2fb882bfae711e2d3dcb4f",
+        "status": "failed",
+        "samples": 57,
+        "invalid_events": 3,
+        "ready_occurrences": 1,
+        "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38"
+      },
+      "irq-disabled": {
+        "report": "diagnostic-irq-disabled-report.json",
+        "events": "diagnostic-irq-disabled-events.jsonl",
+        "events_sha256": "0926549980f599e25eed16524d5bfd979717b2e50e7087595c074e8b6841f868",
+        "status": "passed_for_recorded_window",
+        "samples": 60,
+        "invalid_events": 0,
+        "ready_occurrences": 0,
+        "firmware_hex_sha256": "e2efaadc27d2232694576aa715e4194fcd3936fa124afcf3a2ede2161a70a146"
+      },
+      "echo-pullup": {
+        "report": "diagnostic-echo-pullup-report.json",
+        "events": "diagnostic-echo-pullup-events.jsonl",
+        "events_sha256": "519d06a2cab4f9b38404d3ba3f7eb74190ffae5b1d19b03edc1800a51d20174d",
+        "status": "failed_stream_integrity",
+        "samples": 52,
+        "invalid_events": 7,
+        "ready_occurrences": 2,
+        "firmware_hex_sha256": "31146ebb2aa31b4108e04cf5bd93521744e38c20eed466bc67a0608054fbceba"
+      },
+      "irq-counters": {
+        "report": "diagnostic-irq-counters-report.json",
+        "events": "diagnostic-irq-counters-events.jsonl",
+        "events_sha256": "752d80d9d90c18dfc63614f14f17298c9243e4f37c1ab13a21afe8599d41d429",
+        "status": "failed_stream_integrity",
+        "samples": 59,
+        "invalid_events": 1,
+        "ready_occurrences": 1,
+        "firmware_hex_sha256": "fd674762fa53eda0477aa9449c6e0936c73e6568875a35769a1a2fb6ba7f3b20",
+        "uptime_regressions": 1,
+        "boot_sequences": [
+          14,
+          15
+        ]
+      },
+      "exclusive-irq-counters": {
+        "report": "diagnostic-exclusive-irq-counters-report.json",
+        "events": "diagnostic-exclusive-irq-counters-events.jsonl",
+        "events_sha256": "42ec29f4bb72e33d35ef43520ea06303b554429de81852e6702349062d510175",
+        "status": "failed_stream_integrity",
+        "samples": 55,
+        "invalid_events": 4,
+        "ready_occurrences": 3,
+        "firmware_hex_sha256": "fd674762fa53eda0477aa9449c6e0936c73e6568875a35769a1a2fb6ba7f3b20",
+        "uptime_regressions": 3,
+        "boot_sequences": [
+          48,
+          49,
+          51,
+          52
+        ],
+        "os_tty_exclusive": true
+      }
+    },
+    "variants": "diagnostic-variants.json",
+    "production_firmware_source_modified": false,
+    "disposition": "Deferred unresolved at user request; do not continue HC-SR04 experiments until requested."
+  },
+  "temperature_preparation": {
+    "status": "compiled_uploaded_flash_verified_only",
+    "flash_bytes": 6402,
+    "static_sram_bytes": 776,
+    "firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
+    "uploader": "avrdude 7.1",
+    "sensor_connected_and_verified": false,
+    "pinout_identification_pending": true,
+    "initial_transition_upload": "signature-read synchronization failed; retry wrote and verified all 6402 bytes"
   }
 }
