@@ -1,0 +1,40 @@
+{
+  "kind": "physical_hcsr04_fixed_control_lines",
+  "started_utc": "2026-12-04T21:41:13.377052+00:00",
+  "expected_profile": 2,
+  "commands_sent": 0,
+  "dtr": false,
+  "rts": false,
+  "control_lines_changed_after_open": false,
+  "settle_seconds": 3,
+  "observation_seconds": 30,
+  "user_setup": "User confirmed aiming at a flat target approximately 30-50 cm away",
+  "calibration_verified": false,
+  "threshold_transition_verified": false,
+  "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+  "observation_complete": true,
+  "samples": 55,
+  "invalid_events": 5,
+  "startup_banner_occurrences_after_settle": 2,
+  "serial_bytes_read": 6990,
+  "elapsed_seconds": 30.056,
+  "last_telemetry": {
+    "state": 1,
+    "dist": 27.1,
+    "temp": -1.0,
+    "alarm": false,
+    "profile": 2,
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "rejected": 0,
+    "reset_flags": 0
+  },
+  "finished_utc": "2026-12-04T21:41:46.449127+00:00",
+  "valid_distance_samples": 55,
+  "distance_min_cm": 26.9,
+  "distance_max_cm": 27.6,
+  "states": [
+    1
+  ],
+  "status": "failed_stream_integrity"
+}

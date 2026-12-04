@@ -181,12 +181,12 @@
       "resolution": "Recorded failures separately; did not infer causality or declare general startup reliability."
     }
   ],
-  "current_firmware_profile": "distance (2)",
+  "current_firmware_profile": "uart (1), restored and fully verified for baseline comparison",
   "distance_calibration_verified": false,
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "Investigate a READY banner embedded in a truncated distance telemetry line; distinguish board restart/power/watchdog/serial reset causes before passing sensor stability. Repeat with a measured flat target.",
+    "Investigate repeated malformed/READY startup data with control lines held fixed; isolate sensor/power and reset causes before claiming distance stream stability.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -209,5 +209,137 @@
       10.4
     ],
     "interpretation": "Two samples are consistent with the approximate user-reported target; not an accuracy calibration or stream-stability pass."
+  },
+  "uart_fixed_lines_comparison": {
+    "kind": "physical_hcsr04_fixed_control_lines",
+    "started_utc": "2026-12-04T21:43:36.396885+00:00",
+    "expected_profile": 1,
+    "commands_sent": 0,
+    "dtr": false,
+    "rts": false,
+    "control_lines_changed_after_open": false,
+    "settle_seconds": 3,
+    "observation_seconds": 30,
+    "user_setup": "Same Uno/USB/HC-SR04 wiring; UART-only firmware disables sensor acquisition and outputs.",
+    "calibration_verified": false,
+    "threshold_transition_verified": false,
+    "firmware_hex_sha256": "d0d6899238b2e68dd0f5fe508a834c046f05e52fcca98d61ddfaa6a470cd74c3",
+    "observation_complete": true,
+    "samples": 60,
+    "invalid_events": 0,
+    "startup_banner_occurrences_after_settle": 0,
+    "serial_bytes_read": 7260,
+    "elapsed_seconds": 30.066,
+    "last_telemetry": {
+      "state": 1,
+      "dist": -1.0,
+      "temp": -1.0,
+      "alarm": false,
+      "profile": 1,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rejected": 0,
+      "reset_flags": 0
+    },
+    "finished_utc": "2026-12-04T21:44:09.479443+00:00",
+    "valid_distance_samples": 0,
+    "distance_min_cm": null,
+    "distance_max_cm": null,
+    "states": [
+      1
+    ],
+    "status": "passed_for_recorded_window",
+    "report": "uart-fixed-lines-report.json",
+    "events": "uart-fixed-lines-events.jsonl",
+    "events_sha256": "c656d6b5572230d52532af2eb02c1a6e713445d52e081bcde7f69d5d97da71ac"
+  },
+  "distance_far_target": {
+    "kind": "physical_hcsr04_passive_observation",
+    "status": "failed",
+    "firmware_profile": 2,
+    "commands_sent": 0,
+    "calibration_verified": false,
+    "thresholds_verified": false,
+    "wiring": "VCC=5V,GND=GND,TRIG=D4,ECHO=D6 (user confirmed)",
+    "started_utc": "2026-12-04T21:33:50.184158+00:00",
+    "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+    "error": "Malformed data after valid telemetry began",
+    "samples": 12,
+    "invalid_events": 1,
+    "serial_bytes_read": 1582,
+    "last_telemetry": {
+      "state": 1,
+      "dist": 50.1,
+      "temp": -1.0,
+      "alarm": false,
+      "profile": 2,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rejected": 0,
+      "reset_flags": 0
+    },
+    "finished_utc": "2026-12-04T21:33:59.934617+00:00",
+    "valid_distance_samples": 12,
+    "distance_min_cm": 49.6,
+    "distance_max_cm": 50.4,
+    "states": [
+      1
+    ],
+    "operator_setup": "User confirmed sensor aimed at a target approximately 30-50 cm away",
+    "report": "distance-far-report.json",
+    "events": "distance-far-events.jsonl",
+    "events_sha256": "720899ce4944dd1b733b9f3a1655d74ae9b8a9ba6c2ad83ff0882f4cb006ef87",
+    "alarm_clearing_transition_verified": false,
+    "interpretation": "AUTO/no alarm after reopening at the far target; not a continuous near-to-far transition test."
+  },
+  "distance_fixed_lines_stability": {
+    "kind": "physical_hcsr04_fixed_control_lines",
+    "started_utc": "2026-12-04T21:41:13.377052+00:00",
+    "expected_profile": 2,
+    "commands_sent": 0,
+    "dtr": false,
+    "rts": false,
+    "control_lines_changed_after_open": false,
+    "settle_seconds": 3,
+    "observation_seconds": 30,
+    "user_setup": "User confirmed aiming at a flat target approximately 30-50 cm away",
+    "calibration_verified": false,
+    "threshold_transition_verified": false,
+    "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+    "observation_complete": true,
+    "samples": 55,
+    "invalid_events": 5,
+    "startup_banner_occurrences_after_settle": 2,
+    "serial_bytes_read": 6990,
+    "elapsed_seconds": 30.056,
+    "last_telemetry": {
+      "state": 1,
+      "dist": 27.1,
+      "temp": -1.0,
+      "alarm": false,
+      "profile": 2,
+      "rx_errors": 0,
+      "tx_dropped": 0,
+      "rejected": 0,
+      "reset_flags": 0
+    },
+    "finished_utc": "2026-12-04T21:41:46.449127+00:00",
+    "valid_distance_samples": 55,
+    "distance_min_cm": 26.9,
+    "distance_max_cm": 27.6,
+    "states": [
+      1
+    ],
+    "status": "failed_stream_integrity",
+    "report": "distance-fixed-lines-report.json",
+    "events": "distance-fixed-lines-events.jsonl",
+    "events_sha256": "741e65e886ac3636913ed33eac330a374f287432b1bbfefed2e88eec247d3f4b",
+    "raw_capture_sha256": "2d1c04ee563371f946e7a801f3c30bb3c11e2aa306f14f861e054fcd93b381b0"
+  },
+  "diagnostic_host_checks": {
+    "ModemManager": "inactive, no recent service journal entries",
+    "brltty": "inactive",
+    "usb_kernel_log": "No USB reset/disconnect entries in the inspected recent excerpt; this does not rule out MCU-only resets or supply issues.",
+    "other_port_user_after_check": "none observed"
   }
 }

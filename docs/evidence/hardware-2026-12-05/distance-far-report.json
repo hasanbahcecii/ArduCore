@@ -1,0 +1,33 @@
+{
+  "kind": "physical_hcsr04_passive_observation",
+  "status": "failed",
+  "firmware_profile": 2,
+  "commands_sent": 0,
+  "calibration_verified": false,
+  "thresholds_verified": false,
+  "wiring": "VCC=5V,GND=GND,TRIG=D4,ECHO=D6 (user confirmed)",
+  "started_utc": "2026-12-04T21:33:50.184158+00:00",
+  "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+  "error": "Malformed data after valid telemetry began",
+  "samples": 12,
+  "invalid_events": 1,
+  "serial_bytes_read": 1582,
+  "last_telemetry": {
+    "state": 1,
+    "dist": 50.1,
+    "temp": -1.0,
+    "alarm": false,
+    "profile": 2,
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "rejected": 0,
+    "reset_flags": 0
+  },
+  "finished_utc": "2026-12-04T21:33:59.934617+00:00",
+  "valid_distance_samples": 12,
+  "distance_min_cm": 49.6,
+  "distance_max_cm": 50.4,
+  "states": [
+    1
+  ]
+}

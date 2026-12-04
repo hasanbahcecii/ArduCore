@@ -87,7 +87,8 @@ restart is a possibility, but power, watchdog and host reset causes were not
 measured or distinguished. That observation failed the stream check: it is not
 a sensor test pass, calibration or threshold verification. Another attempt
 exhausted its bounded read budget without valid telemetry. No serial mode commands were sent during
-these distance observations. The board currently contains distance profile 2.
+these distance observations. The board contained distance profile 2 at that point; see the later baseline
+comparison below for the current image.
 
 Machine-readable [session evidence](evidence/hardware-2026-12-05/session.json)
 includes firmware hashes and unsuccessful attempts; the complete passing UART
@@ -97,7 +98,40 @@ Known-distance targets, threshold sweeps, loss/recovery, other components and th
 final integrated system remain pending. No actuator, voltage, PWM waveform or
 mechanical accuracy claim follows from these checks.
 
-Next physical setup: point the sensor away from the nearby laptop toward a flat
-target approximately 30..50 cm away, without changing powered wiring. Recheck
-stream integrity and any unexpected READY banners before attempting a near/far
-threshold sweep. No far-target observation has yet been recorded.
+The user then aimed the sensor at a far target (approximately 30..50 cm).
+The next opened session produced 12 valid samples spanning 49.6..50.4 cm, AUTO
+and alarm=false; RX/TX-drop counters were zero. A malformed telemetry line then
+contained another READY banner. This run failed stream integrity despite the
+plausible distance readings. Reopening resets the board, so this does not prove
+a continuous ALARM-to-AUTO clearing transition. See the retained
+[far-target report](evidence/hardware-2026-12-05/distance-far-report.json) and
+[events](evidence/hardware-2026-12-05/distance-far-events.jsonl).
+
+ModemManager and brltty were inactive when checked. No USB reset/disconnect
+entries appeared in the inspected recent kernel-log excerpt. These host checks
+do not rule out MCU-only resets, supply problems or firmware issues.
+
+A separate bounded diagnostic held requested DTR/RTS false, changed neither
+control line after opening, waited three seconds, cleared the input buffer and
+observed for 30 seconds without sending serial commands. Its result follows;
+the setup excludes explicit reset pulses from the test during the window, but
+cannot identify electrical/reset causes by itself.
+
+The fixed-control-line window failed: 55 valid samples, 5 malformed events
+and 2 READY banner occurrences after settling. Error: stream integrity or state expectation failed. The sensor stream
+is not declared stable; sensor/power/reset isolation remains the next step.
+
+See the [fixed-line diagnostic report](evidence/hardware-2026-12-05/distance-fixed-lines-report.json)
+and its complete [event log](evidence/hardware-2026-12-05/distance-fixed-lines-events.jsonl).
+
+To compare the same wiring, UART-only profile 1 was restored with avrdude 7.1
+and all 5792 bytes were verified. It was then read for the same 30-second window
+with DTR/RTS held false and no commands sent. The board currently contains UART
+profile 1; HC-SR04 acquisition is disabled.
+
+The UART comparison window passed: 60 valid samples, no malformed events or
+READY banners after settling, and zero RX errors/TX drops. This contrasts with
+the failed distance window but does not establish a software or electrical cause.
+
+See the [UART comparison report](evidence/hardware-2026-12-05/uart-fixed-lines-report.json)
+and complete [events](evidence/hardware-2026-12-05/uart-fixed-lines-events.jsonl).
