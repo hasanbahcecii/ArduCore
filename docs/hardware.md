@@ -165,8 +165,8 @@ and its complete [event log](evidence/hardware-2026-12-05/distance-fixed-lines-e
 
 To compare the same wiring, UART-only profile 1 was restored with avrdude 7.1
 and all 5792 bytes were verified. It was then read for the same 30-second window
-with DTR/RTS held false and no commands sent. The board currently contains UART
-profile 1; HC-SR04 acquisition is disabled.
+with DTR/RTS held false and no commands sent. That comparison used UART profile 1 with HC-SR04 acquisition disabled; the
+later USB-only test below records the current image.
 
 The UART comparison window passed: 60 valid samples, no malformed events or
 READY banners after settling, and zero RX errors/TX drops. This contrasts with
@@ -174,3 +174,41 @@ the failed distance window but does not establish a software or electrical cause
 
 See the [UART comparison report](evidence/hardware-2026-12-05/uart-fixed-lines-report.json)
 and complete [events](evidence/hardware-2026-12-05/uart-fixed-lines-events.jsonl).
+
+
+## USB-only isolation: 2026-12-05
+
+The owner confirmed only the Uno and USB cable remained connected. UART profile
+1 was read for 30 seconds with requested DTR/RTS held false, no changes after
+opening, no serial commands and a three-second settling interval. All 60 samples
+were valid AUTO telemetry with disabled readings at -1, no malformed events or
+READY banners after settling, and zero RX errors/TX drops. The capture helper
+had inherited the previous setup label; the archived UART report explicitly
+corrects this metadata only and retains the original local-report hash.
+
+Distance profile 2 was then written using avrdude 7.1 and all 7258 bytes were
+verified. It was observed under the same USB-only setup for 30 seconds. With no
+HC-SR04 connected, the expected post-startup condition is latched FAULT, alarm
+true and dist=-1, not a healthy distance or AUTO. No mode or RESET command was
+sent to bypass that fault. The result was:
+
+- 60 valid samples; all were the expected missing-sensor FAULT.
+- dist=-1, temp=-1, alarm=true; zero RX errors/TX drops.
+- No malformed events or READY banners after settling.
+
+Both USB-only profile windows passed their recorded checks. The failing attached
+sensor windows have therefore not been reproduced in this limited bare-board
+comparison. This narrows the next investigation to the sensor-connected active
+acquisition conditions, but does not establish a sensor, wiring, supply or
+firmware root cause or certify long-term stability.
+
+Next isolation setup, only with USB power disconnected: connect HC-SR04 VCC to
+5V, GND to GND and TRIG to D4, leaving ECHO disconnected. Compare this condition
+before restoring the ECHO-to-D6 connection; no such three-wire test has yet run.
+
+The board now contains distance profile 2. Sensor accuracy, a real unplug/recovery
+transition in one persistent session and full-system operation remain unverified.
+Reports and complete events: [USB-only UART](evidence/hardware-2026-12-05/bare-uart-report.json),
+[UART events](evidence/hardware-2026-12-05/bare-uart-events.jsonl),
+[USB-only distance](evidence/hardware-2026-12-05/bare-distance-report.json),
+[distance events](evidence/hardware-2026-12-05/bare-distance-events.jsonl).

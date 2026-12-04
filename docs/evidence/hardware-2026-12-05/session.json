@@ -181,12 +181,12 @@
       "resolution": "Recorded failures separately; did not infer causality or declare general startup reliability."
     }
   ],
-  "current_firmware_profile": "uart (1), restored and fully verified for baseline comparison",
+  "current_firmware_profile": "distance (2), written and fully verified for USB-only isolation",
   "distance_calibration_verified": false,
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "Investigate repeated malformed/READY startup data with control lines held fixed; isolate sensor/power and reset causes before claiming distance stream stability.",
+    "With USB unplugged, reconnect HC-SR04 VCC/GND/TRIG only and leave ECHO disconnected; compare power/trigger behavior before restoring echo input. Root cause remains unconfirmed.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -341,5 +341,31 @@
     "brltty": "inactive",
     "usb_kernel_log": "No USB reset/disconnect entries in the inspected recent excerpt; this does not rule out MCU-only resets or supply issues.",
     "other_port_user_after_check": "none observed"
+  },
+  "usb_only_isolation": {
+    "user_setup": "USB-powered Uno only; user confirmed the sensor was removed. No wiring measurements were made.",
+    "uart": {
+      "report": "bare-uart-report.json",
+      "events": "bare-uart-events.jsonl",
+      "events_sha256": "f1975c8c251893727f89ad0e5b389d94d4b0c1eaa54232c384f6c81c5fefafee",
+      "status": "passed_for_recorded_window",
+      "samples": 60,
+      "invalid_events": 0,
+      "ready_occurrences": 0
+    },
+    "distance": {
+      "report": "bare-distance-report.json",
+      "events": "bare-distance-events.jsonl",
+      "events_sha256": "426167c4d313e63af3d48f8bae7cc72c2eca9d48b7d9cc472b05e48af05da1d2",
+      "status": "passed_for_recorded_window",
+      "samples": 60,
+      "stream_clean": true,
+      "expected_missing_sensor_fault_observed": true,
+      "invalid_events": 0,
+      "ready_occurrences": 0
+    },
+    "distance_flash_verified_bytes": 7258,
+    "sensor_measurement_accuracy_tested": false,
+    "reset_cause_identified": false
   }
 }

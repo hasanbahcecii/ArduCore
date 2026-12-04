@@ -1,0 +1,42 @@
+{
+  "kind": "physical_hcsr04_fixed_control_lines",
+  "started_utc": "2026-12-04T21:49:05.096621+00:00",
+  "expected_profile": 1,
+  "commands_sent": 0,
+  "dtr": false,
+  "rts": false,
+  "control_lines_changed_after_open": false,
+  "settle_seconds": 3,
+  "observation_seconds": 30,
+  "user_setup": "USB only; user confirmed HC-SR04 and its wiring removed.",
+  "calibration_verified": false,
+  "threshold_transition_verified": false,
+  "firmware_hex_sha256": "d0d6899238b2e68dd0f5fe508a834c046f05e52fcca98d61ddfaa6a470cd74c3",
+  "observation_complete": true,
+  "samples": 60,
+  "invalid_events": 0,
+  "startup_banner_occurrences_after_settle": 0,
+  "serial_bytes_read": 7260,
+  "elapsed_seconds": 30.059,
+  "last_telemetry": {
+    "state": 1,
+    "dist": -1.0,
+    "temp": -1.0,
+    "alarm": false,
+    "profile": 1,
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "rejected": 0,
+    "reset_flags": 0
+  },
+  "finished_utc": "2026-12-04T21:49:38.172033+00:00",
+  "valid_distance_samples": 0,
+  "distance_min_cm": null,
+  "distance_max_cm": null,
+  "states": [
+    1
+  ],
+  "status": "passed_for_recorded_window",
+  "metadata_correction": "Capture helper inherited an older HC-SR04-attached setup label. This archived copy corrects that label from the current user statement; measurements are unchanged.",
+  "original_local_report_sha256": "fe9c7cb8fe92fa5d5e23275f03356580aff2f7d9dcfc57470f20706998c863b6"
+}
