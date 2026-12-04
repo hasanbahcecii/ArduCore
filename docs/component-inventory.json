@@ -45,7 +45,15 @@
       "intended_role": "Temperature",
       "owner_proposed_technique": "ADC",
       "current_support_and_limits": "Interrupt-driven four-sample ADC driver implemented; physical accuracy test pending.",
-      "quantity": null
+      "quantity": null,
+      "owner_reported_marking": "89015 LM35DZ",
+      "identified_model": "LM35DZ",
+      "pinout_reference": "https://www.ti.com/lit/ds/symlink/lm35.pdf#page=3",
+      "planned_connections": {
+        "1 +VS": "Uno 5V",
+        "2 VOUT": "Uno A0",
+        "3 GND": "Uno GND"
+      }
     },
     {
       "component": "LDR",

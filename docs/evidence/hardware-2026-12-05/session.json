@@ -536,7 +536,10 @@
     "firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
     "uploader": "avrdude 7.1",
     "sensor_connected_and_verified": false,
-    "pinout_identification_pending": true,
-    "initial_transition_upload": "signature-read synchronization failed; retry wrote and verified all 6402 bytes"
+    "pinout_identification_pending": false,
+    "initial_transition_upload": "signature-read synchronization failed; retry wrote and verified all 6402 bytes",
+    "owner_reported_marking": "89015 LM35DZ",
+    "identified_model": "LM35DZ",
+    "pinout_reference": "https://www.ti.com/lit/ds/symlink/lm35.pdf#page=3"
   }
 }

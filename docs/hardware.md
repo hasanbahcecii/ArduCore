@@ -303,3 +303,24 @@ power removed and test temperature profile 3. No further HC-SR04 diagnostics are
 scheduled without another request. Diagnostic reports/events and exact source
 changes are indexed in [session.json](evidence/hardware-2026-12-05/session.json)
 and [diagnostic-variants.json](evidence/hardware-2026-12-05/diagnostic-variants.json).
+
+
+## LM35DZ wiring preparation: 2026-12-05
+
+The owner reported the marking `89015 LM35DZ`; LM35DZ identifies the requested
+sensor model. The remaining marking is preserved without inferring a production
+batch/date. The TI LM35 datasheet (SNIS159H, section 5, LP/TO-92) assigns pin 1
+to +VS, pin 2 to VOUT and pin 3 to GND. With the flat marked face toward the
+operator and the three leads pointing down, connect left-to-right:
+
+| Sensor lead | Uno connection |
+| --- | --- |
+| Left, pin 1, +VS | 5V |
+| Middle, pin 2, VOUT | A0 |
+| Right, pin 3, GND | GND |
+
+Disconnect USB and remove the HC-SR04 wiring before making these connections.
+Restore USB only after wiring. The already verified standard temperature profile
+3 remains on the board. Identification and wiring instructions are preparation;
+no connected LM35 sample or physical temperature accuracy has yet been verified.
+Source: [TI LM35 datasheet, pin configuration](https://www.ti.com/lit/ds/symlink/lm35.pdf#page=3).
