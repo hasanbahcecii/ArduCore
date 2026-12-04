@@ -66,6 +66,14 @@ See memory.md and bench-assistant.md. No physical device was accessed.
 See telemetry-studio.md. No physical serial access is implemented by this panel;
 simulated/replayed observations do not establish electrical behavior.
 
+## Extended offline evidence: implemented
+
+- Seeded sequential stress across six profiles, with bounded operation journals.
+- Validated deterministic replay and explicit failure/cancellation evidence.
+- Instruction-level threshold grids and conservative recovery-time brackets.
+- Saved report/batch comparison in CLI and Tk, with plan/artifact identity checks.
+- CI stores journals and runs a short six-profile stress matrix and boundary sweep.
+
 ## Next: deferred hardware validation
 
 Execute docs/bench-testing.md only in a later hardware session. Confirm PWM

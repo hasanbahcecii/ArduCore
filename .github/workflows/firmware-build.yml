@@ -97,6 +97,10 @@ jobs:
       - name: Short deterministic stress check
         run: |
           python tests/simulation/soak.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --minutes 1 --report "$RUNNER_TEMP/soak.json"
+      - name: Seeded six-profile stress and boundary sweep
+        run: |
+          python tools/stress_test.py --all-profiles --runner "$ARDUCORE_SIM_RUNNER" --elf-dir "$ARDUCORE_SIM_ELF_DIR" --minutes 1 --seed 42517 --report-dir "$RUNNER_TEMP/stress-matrix"
+          python tests/simulation/boundary_sweep.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --report "$RUNNER_TEMP/boundary-full.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -106,5 +110,9 @@ jobs:
             ${{ runner.temp }}/automatic-tests
             ${{ runner.temp }}/dashboard-performance.json
             ${{ runner.temp }}/soak.json
+            ${{ runner.temp }}/soak.trace.jsonl
+            ${{ runner.temp }}/stress-matrix
+            ${{ runner.temp }}/boundary-full.json
+            ${{ runner.temp }}/boundary-full.trace.jsonl
             ${{ runner.temp }}/profile-matrix.json
             ${{ runner.temp }}/bench-results

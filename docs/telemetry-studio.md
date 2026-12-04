@@ -248,3 +248,24 @@ Direct discovery skips GUI cases unless its explicit software-display marker is
 set; the launcher starts Xvfb, disables GLX/DRI3 and sets that marker itself.
 
 Local [stability evidence](evidence/acceptance-stability.json) records 20 sequential\nruns per profile (120 total, 820 applicable checks). File descriptors stayed at\nthe baseline after each source shutdown; process RSS is reported as an observed\nhigh-water mark, not a proof of an exhaustive upper bound.\n
+
+## Comparing saved reports
+
+The Raporlar menu can compare two acceptance reports or two acceptance batches.
+The same comparison runs without a display:
+
+```sh
+python3 tools/compare_reports.py old/report.json new/report.json --output comparison.json
+```
+
+The CLI also compares individual schema-2 stress/boundary reports. Matching
+profile, report kind and verified plan hashes are required. A missing legacy
+plan, different seed/duration, changed test definition or missing batch evidence
+produces an incomparable result; artifacts are shown independently so firmware
+changes remain visible. Missing/pending/cancelled evidence is never a pass.
+Passed-to-failed steps are marked as regressions; pending/cancelled steps
+are marked as missing evidence. Wall-time changes
+alone are not performance regressions. Batch references are confined to their
+directory and individual results must agree with the index. Exit codes: 0 passed
+comparable candidate, 1 failed/incomplete candidate, 2 invalid input/output,
+3 incomparable. JSON export uses exclusive creation and cannot replace evidence.

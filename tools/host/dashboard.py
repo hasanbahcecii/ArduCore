@@ -107,6 +107,8 @@ class Dashboard:
         menu = tk.Menu(reports, tearoff=False)
         menu.add_command(label="AVR / SRAM raporu", command=self.show_validation)
         menu.add_command(label="Kayitli otomatik test ac", command=self.choose_acceptance_report)
+        from report_compare import show_comparison
+        menu.add_command(label="Iki kabul raporunu karsilastir", command=lambda: show_comparison(self.root))
         reports.configure(menu=menu)
         reports.pack(side="right", padx=8)
         main = tk.Frame(self.root, bg=BG, padx=24, pady=16)

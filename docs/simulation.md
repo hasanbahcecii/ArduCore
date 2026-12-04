@@ -103,3 +103,37 @@ It also records stack-pointer minima and SRAM watermark observations. See
 [memory measurement](memory.md) for the 512-byte observed-headroom budget and
 limits, and [bench assistant](bench-assistant.md) for the future serial helper.
 No simulator result certifies electrical or mechanical behavior.
+
+
+## Seeded profile stress and replay journals
+
+```sh
+python3 tools/stress_test.py --all-profiles --minutes 2 --seeds 42517 77231 --report-dir build/stress
+python3 tools/stress_test.py --replay build/stress/<matrix>/full-42517/report.trace.jsonl --report build/replay.json
+python3 tests/simulation/boundary_sweep.py --runner "$ARDUCORE_SIM_RUNNER" --elf "$ARDUCORE_SIM_ELF" --profile full --report build/boundary.json
+```
+
+Stress uses the prepared Studio cache, or explicit --runner and --elf-dir.
+All six profiles execute sequentially. One to sixteen distinct 32-bit seeds and
+1..1440 simulated minutes per case are accepted; --wall-seconds bounds the entire
+invocation (default 3600, maximum 28800). Existing evidence is never overwritten.
+The old tests/simulation/soak.py entry point retains single-profile compatibility.
+
+Each case saves schema-2 JSON plus a bounded 16 MiB operation journal. Operations
+are flushed before execution; failures retain the failing command/check, observed
+value, seed, artifact hashes and terminal status. Interrupted cases stay cancelled,
+and unstarted matrix tasks stay not_run. The journal reader validates the entire
+sequence before launching a simulator, accepts only a restricted virtual-input
+vocabulary, and requires a terminal marker. Replay checks firmware/runner hashes;
+--allow-artifact-change explicitly permits investigation against a different build.
+A failed/cancelled prefix cannot become a passing replay merely by ending early.
+Failed replay reports record whether the same failing assertion was reproduced.
+
+Boundary sweeps cover distance/temperature entry and clearing, disabled inputs,
+required-input faults and RESET requests before/after the recovery interval. Every
+clear probe first establishes an alarm; every entry probe begins healthy. Samples
+near a rounded threshold are recorded as transition observations, not assertions
+of the exact analog crossing. Timing checks bracket the 500 ms recovery interval
+through UART and sensor acquisition; exact internal boundaries and timer wrap
+remain covered by native tests. This does not measure physical sensor accuracy,
+ADC reference tolerance or electrical timing.

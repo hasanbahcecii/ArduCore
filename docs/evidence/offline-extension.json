@@ -1,0 +1,393 @@
+{
+  "kind": "offline_stress_boundary_validation",
+  "schema_version": 1,
+  "generated_utc": "2026-12-04T00:58:41.621578+00:00",
+  "base_commit": "a63a00b4ed87752feffd459612b9033b455fd419",
+  "hardware_verified": false,
+  "gpu_used": false,
+  "profiles": [
+    {
+      "profile": "full",
+      "stress": [
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 1,
+            "seed": 42517
+          },
+          "assertions": 34,
+          "operations": 109,
+          "simulated_seconds": 61.2999996875,
+          "plan_sha256": "b7c67c290c8199bec9b1e53bc1bfd384a0956692dab0d634899e5c6daf9c7ad3",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "e5a096696353afeb94fe4e39ccdd91ac52619a2c756edcce3dbe7a5c5ea63ac2",
+          "trace_sha256": "003054213bdad270f1febc9bd797eb9db556162e72980922a18480ac7bedaec4",
+          "observed_minimum_gap_bytes": 974
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 42517
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.2999991875,
+          "plan_sha256": "eb145718f8a93ce7342de1a1fe2121ff1ac9db7fcb8c93d7b08cc5cf25bceafc",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "e5a096696353afeb94fe4e39ccdd91ac52619a2c756edcce3dbe7a5c5ea63ac2",
+          "trace_sha256": "4f7f43008f44e98c75830a7f8111dd4645e57331be42a9d2b1307716ae008946",
+          "observed_minimum_gap_bytes": 968
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 77231
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.2999995625,
+          "plan_sha256": "e311a4cf75bee96b37b20b41c3e568aa31540ca32664594bb62c0565b7cd8a35",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "e5a096696353afeb94fe4e39ccdd91ac52619a2c756edcce3dbe7a5c5ea63ac2",
+          "trace_sha256": "bc369b6cc34526ccea78d7f4a00f039f58204a75c95f7fcd5016ae78eeb38d54",
+          "observed_minimum_gap_bytes": 968
+        }
+      ],
+      "boundary": {
+        "status": "passed",
+        "assertions": 51,
+        "operations": 294,
+        "plan_sha256": "8d14755d1191044a5e07103622f49e0d4f4def4f645665226130228f1522e59a",
+        "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+        "firmware_sha256": "e5a096696353afeb94fe4e39ccdd91ac52619a2c756edcce3dbe7a5c5ea63ac2",
+        "trace_sha256": "2f62a96a3fe5d5fe61d624c739a1c1221730554865be430436cf2a63922632f5"
+      },
+      "boundary_points": 31
+    },
+    {
+      "profile": "uart",
+      "stress": [
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 1,
+            "seed": 42517
+          },
+          "assertions": 34,
+          "operations": 109,
+          "simulated_seconds": 61.3,
+          "plan_sha256": "12a6770518b697c7d9701680f79788693be9a8240685765ff47693ecc79d80bd",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "9c6e941ec1e88b0dd97d2de158729e45a439f620f16622f45295275c42c99b34",
+          "trace_sha256": "e8ec365eaac3fd2263f355360ef0aa6c7227c22965becea7a842af9b7a891454",
+          "observed_minimum_gap_bytes": 1004
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 42517
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.3000000625,
+          "plan_sha256": "b728bb5957b410133cbb9452d9eb0d3ebbbc3f3bb66a212206e7f58a15ea26b8",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "9c6e941ec1e88b0dd97d2de158729e45a439f620f16622f45295275c42c99b34",
+          "trace_sha256": "a2023e0e0566d6f87e64139587c77ae07ecfd896d9aff9867bfc89fa6b4b2021",
+          "observed_minimum_gap_bytes": 1004
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 77231
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.300000125,
+          "plan_sha256": "2e16eb63ce903a0156cfbf3f8ba8cbb156b7fe1f92d5c185af6bb2c20ae873ac",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "9c6e941ec1e88b0dd97d2de158729e45a439f620f16622f45295275c42c99b34",
+          "trace_sha256": "4bbdea290dbc17a37d200aed7946c1c9769eb053199502c4405c8cb4a2b4915a",
+          "observed_minimum_gap_bytes": 1004
+        }
+      ],
+      "boundary": {
+        "status": "passed",
+        "assertions": 33,
+        "operations": 228,
+        "plan_sha256": "56bd8c97a9252e19e25d97ea874e929523a70fc52f0e9a64a5dc61edae97e8c9",
+        "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+        "firmware_sha256": "9c6e941ec1e88b0dd97d2de158729e45a439f620f16622f45295275c42c99b34",
+        "trace_sha256": "c11296678b8bc6eafb27285c6b3bccb4f33f1aa13f8735e91840c08847146cc9"
+      },
+      "boundary_points": 31
+    },
+    {
+      "profile": "distance",
+      "stress": [
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 1,
+            "seed": 42517
+          },
+          "assertions": 34,
+          "operations": 109,
+          "simulated_seconds": 61.3000005625,
+          "plan_sha256": "6d0a6cafbbe52d4c1260029da0124ee6f52f568fbbcd891c7826cb60a4374cc9",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "ca12acb2eabe8119c49ac6155df14340b42b87871845355b99dd428bbe1d75bb",
+          "trace_sha256": "fd421b3e910dbf1b30dfb5f0fa1cd66e023703ed6d64487e2dc627603091a7b7",
+          "observed_minimum_gap_bytes": 987
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 42517
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.3000008125,
+          "plan_sha256": "0f1c409888805a6e90c862140d22b4fb67df8932ddd655a001f9881c0e2911e0",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "ca12acb2eabe8119c49ac6155df14340b42b87871845355b99dd428bbe1d75bb",
+          "trace_sha256": "61100e3e8bd6bd094a630f1e8d1f1ca3c0ad9409f61bfbd8832a55574807dac0",
+          "observed_minimum_gap_bytes": 987
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 77231
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.3000003125,
+          "plan_sha256": "161eff91f79937f5af30a7b70484b80d4e9a76974039d2966f25112dae02a4c9",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "ca12acb2eabe8119c49ac6155df14340b42b87871845355b99dd428bbe1d75bb",
+          "trace_sha256": "cb91f67dfff4b890c29a787919db7b9bc0ca5e331b5880fa8a7319e10138d27e",
+          "observed_minimum_gap_bytes": 987
+        }
+      ],
+      "boundary": {
+        "status": "passed",
+        "assertions": 42,
+        "operations": 261,
+        "plan_sha256": "0090f9ba8bba500e86d911eca9d15791b3af1023fb5292a2fe856c22bbe1c4ef",
+        "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+        "firmware_sha256": "ca12acb2eabe8119c49ac6155df14340b42b87871845355b99dd428bbe1d75bb",
+        "trace_sha256": "8e6b1b58c11a5f698d20507b24d34254bb3089bd69a0bf7bcc23ea1f634e1bdc"
+      },
+      "boundary_points": 31
+    },
+    {
+      "profile": "temperature",
+      "stress": [
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 1,
+            "seed": 42517
+          },
+          "assertions": 34,
+          "operations": 109,
+          "simulated_seconds": 61.3,
+          "plan_sha256": "fff5627026fd5efa71ae0ba5d58988bfed328a10d7dbdf707a2c6d841d24b9ee",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "e20900f725c50abc1083a512054e84c214becef1b3534218988f1635804f258e",
+          "trace_sha256": "e107c07dce91556e5bccad0af14cdce94b59c3199fb21259c3a5e22f98b14af8",
+          "observed_minimum_gap_bytes": 987
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 42517
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.2999996875,
+          "plan_sha256": "57fd816280890acbcd99348d76a5d7fedf83eb9607fb6f07c2df733a24df4355",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "e20900f725c50abc1083a512054e84c214becef1b3534218988f1635804f258e",
+          "trace_sha256": "45320dbd28e70e4e5da7d0c5414c6eec4a8fea4fad8760e36158e04029ba2b91",
+          "observed_minimum_gap_bytes": 987
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 77231
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.3000000625,
+          "plan_sha256": "c3424ccac1516db249455b751862394c71cdb28e13547e81b0f17ad79daa6a9a",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "e20900f725c50abc1083a512054e84c214becef1b3534218988f1635804f258e",
+          "trace_sha256": "461962d562e9e5639991971c1faf1a2c768c74e41e5591a4c70bf50db7de8aea",
+          "observed_minimum_gap_bytes": 987
+        }
+      ],
+      "boundary": {
+        "status": "passed",
+        "assertions": 42,
+        "operations": 261,
+        "plan_sha256": "8468aa5c69470d20ee135ee1bb553fc78c3703ade03ee322426a90eedfd64f20",
+        "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+        "firmware_sha256": "e20900f725c50abc1083a512054e84c214becef1b3534218988f1635804f258e",
+        "trace_sha256": "0594113269ee34af52772ecda4c78abd915cc3ec695f9efa29629ce53b56594a"
+      },
+      "boundary_points": 31
+    },
+    {
+      "profile": "buzzer",
+      "stress": [
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 1,
+            "seed": 42517
+          },
+          "assertions": 34,
+          "operations": 109,
+          "simulated_seconds": 61.300000125,
+          "plan_sha256": "2c5ebc1104c87ee9cac70550de3d0d1e24e322d3ff200f71eef727d0ee8600c4",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "90a4370e84f7ba1dd268666d4e2ef8df14c9d4d047fc17d9a9eebf05e67702bb",
+          "trace_sha256": "27e74c25cf8cb51d67d8efbb0e0aa092bb16d51a47c3d9129f8895868de4f193",
+          "observed_minimum_gap_bytes": 1005
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 42517
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.300000375,
+          "plan_sha256": "85c9593c5d5e5c0e8eb3bea14ae1b85f57aca9ae098d4dfebe3e32046b9b3f00",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "90a4370e84f7ba1dd268666d4e2ef8df14c9d4d047fc17d9a9eebf05e67702bb",
+          "trace_sha256": "4f9463efb4f347f641d6bc35cfc1a62f5228c8b051049251bc15395dd7ed1efe",
+          "observed_minimum_gap_bytes": 1004
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 77231
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.2999995,
+          "plan_sha256": "eece5e69307c0d88332ffb6e2f4ea73e63b40799a8173047b5f9fae55e81c6cc",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "90a4370e84f7ba1dd268666d4e2ef8df14c9d4d047fc17d9a9eebf05e67702bb",
+          "trace_sha256": "8b7f0de96bf5fcb9975129e424f716d703acc56fde2082c4b3cea914e7a397ea",
+          "observed_minimum_gap_bytes": 1005
+        }
+      ],
+      "boundary": {
+        "status": "passed",
+        "assertions": 33,
+        "operations": 228,
+        "plan_sha256": "7eaa13d2ef69620cdaf44e9b831cb2d2277480ba7ed3d682a66ffca4293cb05e",
+        "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+        "firmware_sha256": "90a4370e84f7ba1dd268666d4e2ef8df14c9d4d047fc17d9a9eebf05e67702bb",
+        "trace_sha256": "54b4be9135cc5d6dff41a44f20cf7f59d367a953328f316ce8330c894af8c7ae"
+      },
+      "boundary_points": 31
+    },
+    {
+      "profile": "servo",
+      "stress": [
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 1,
+            "seed": 42517
+          },
+          "assertions": 34,
+          "operations": 109,
+          "simulated_seconds": 61.3000004375,
+          "plan_sha256": "5c6b6d9b673bd560ee6fbf9e08e9c7c7aefdd47e16b2c963a7f2874a42348d1b",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "1b84b09681e22cf8761a2a2e37dbc5ba9e09cade7e28b0dbd2d61e92a29e5b1c",
+          "trace_sha256": "027e55b249d86621b3838865a77cd99b95af41fc33b3a0557c419cb8067de81f",
+          "observed_minimum_gap_bytes": 1002
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 42517
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.300000625,
+          "plan_sha256": "3af7d6da918be143e73f7429d5ee9c1dbadbd0860e07e82ad5ee9cea57a6cd51",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "1b84b09681e22cf8761a2a2e37dbc5ba9e09cade7e28b0dbd2d61e92a29e5b1c",
+          "trace_sha256": "8242dac7d31aefb5e706c9f0026439df00485f8f0785828ed7928d54c2976f98",
+          "observed_minimum_gap_bytes": 1002
+        },
+        {
+          "status": "passed",
+          "parameters": {
+            "minutes": 2,
+            "seed": 77231
+          },
+          "assertions": 67,
+          "operations": 216,
+          "simulated_seconds": 121.3,
+          "plan_sha256": "1897b1f0d49bfd39215decdbe4a4acd326f97c2fdd71c1ce6537849b0b2dd42a",
+          "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+          "firmware_sha256": "1b84b09681e22cf8761a2a2e37dbc5ba9e09cade7e28b0dbd2d61e92a29e5b1c",
+          "trace_sha256": "5d9818c3f8d8e2c6b1a2083167780313af5880cb5dc6db529e55ae1d504d9c78",
+          "observed_minimum_gap_bytes": 1002
+        }
+      ],
+      "boundary": {
+        "status": "passed",
+        "assertions": 33,
+        "operations": 228,
+        "plan_sha256": "a5757a909743c5de2165901d510e179dfd153272dc0b21b3fb1a8e223798bf95",
+        "runner_sha256": "69c60ee2d958c57e87dbcc9dea1bf67e13ffa878fcf46c856395b2bccf9ec86a",
+        "firmware_sha256": "1b84b09681e22cf8761a2a2e37dbc5ba9e09cade7e28b0dbd2d61e92a29e5b1c",
+        "trace_sha256": "b14b84da2382f50fc36306c54e884783aee4a5298cfe9769444016ac9a0e0567"
+      },
+      "boundary_points": 31
+    }
+  ],
+  "python_tests_passed": 106,
+  "native_tests": "All native test executables and five additional isolated profiles passed under undefined-behavior sanitizer.",
+  "gui_performance": {
+    "records": 50000,
+    "file_bytes": 11378725,
+    "load_seconds": 1.5275,
+    "redraw_cycles": 20,
+    "redraw_seconds": 6.155,
+    "peak_process_rss_bytes": 77291520,
+    "process_rss_budget": 402653184,
+    "canvas_items": {
+      "dist": 912,
+      "temp": 788
+    },
+    "physical_ports_opened": false,
+    "renderer": "Tk/Xvfb software"
+  },
+  "limitations": [
+    "Accelerated simulated minutes are not wall-clock endurance.",
+    "SRAM minima describe exercised execution paths, not a worst-case proof.",
+    "Rounded UART observations bracket thresholds and recovery timing; exact internal boundaries remain native-tested.",
+    "Electrical accuracy, supply behavior, mechanical outputs and integrated hardware remain unverified."
+  ]
+}

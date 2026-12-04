@@ -181,3 +181,8 @@ upload. A batch JSON records every requested profile and distinguishes failures,
 cancellation and tasks not run. The panel's Raporlar menu opens saved automatic
 reports and verifies associated telemetry hashes before replay. See the desktop
 guide for profile coverage, resource guards, exit codes and report compatibility.
+
+Seeded stress now covers all profiles with bounded replay journals. Saved reports
+and acceptance batches can be compared from the Raporlar menu or with
+`python3 tools/compare_reports.py old.json new.json`. See the linked guides for
+plan/artifact identity checks and instruction-level boundary sweep limits.
