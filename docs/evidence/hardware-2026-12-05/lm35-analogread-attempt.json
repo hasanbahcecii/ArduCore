@@ -1,0 +1,14 @@
+{
+  "kind": "standard_analogread_comparison_attempt",
+  "compiled_bytes": 3800,
+  "firmware_hex_sha256": "25f8cce884a6651c56eda9c4e16ffa2ace2c6dfab8d6f1bbb2927ba3252408aa",
+  "upload_verified": false,
+  "upload_failure": "Programming/verification lost synchronization; no valid comparison may be inferred.",
+  "comparison_valid": false,
+  "capture_started_in_error_after_failed_upload": true,
+  "capture_disposition": "Stopped; incomplete/unverified capture excluded from conclusions.",
+  "production_restored": true,
+  "production_verified_bytes": 6402,
+  "production_firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
+  "repository_firmware_modified": false
+}

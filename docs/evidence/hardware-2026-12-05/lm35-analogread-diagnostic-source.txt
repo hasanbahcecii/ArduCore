@@ -1,0 +1,28 @@
+#include <Arduino.h>
+#include <avr/wdt.h>
+void earlyOff() __attribute__((used,naked,section(".init3")));
+void earlyOff() { MCUSR=0; wdt_disable(); }
+uint16_t sum=0, lowAdc=0, highAdc=0;
+uint32_t sampled=0, emitted=0;
+void setup() {
+  Serial.begin(9600); pinMode(A0,INPUT); analogReference(DEFAULT);
+  analogRead(A0); wdt_enable(WDTO_2S);
+  Serial.println(F("ArduCore LM35 analogRead DIAG READY"));
+}
+void loop() {
+  wdt_reset(); uint32_t now=millis();
+  if (now-sampled>=200) {
+    sampled=now; sum=0; lowAdc=1023; highAdc=0;
+    for(uint8_t i=0;i<4;++i) { uint16_t a=analogRead(A0);sum+=a;if(a<lowAdc)lowAdc=a;if(a>highAdc)highAdc=a; }
+  }
+  if(now-emitted>=500) {
+    emitted=now; const bool valid=sum>0 && sum<=1227;
+    Serial.print(F("{\"state\":"));Serial.print(valid?1:4);
+    Serial.print(F(",\"dist\":-1,\"temp\":"));Serial.print(valid?sum*(500.0f/(4.0f*1023.0f)):-1.0f,1);
+    Serial.print(F(",\"alarm\":"));Serial.print(valid?F("false"):F("true"));
+    Serial.print(F(",\"profile\":3,\"adc_sum\":"));Serial.print(sum);
+    Serial.print(F(",\"adc_min\":"));Serial.print(lowAdc);
+    Serial.print(F(",\"adc_max\":"));Serial.print(highAdc);
+    Serial.print(F(",\"up\":"));Serial.print(now);Serial.println('}');
+  }
+}

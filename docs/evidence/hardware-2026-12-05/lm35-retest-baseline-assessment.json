@@ -1,0 +1,16 @@
+{
+  "samples": 120,
+  "available_readings": 98,
+  "unavailable_readings": 22,
+  "mean_excludes_unavailable": true,
+  "median_available_c": 20.299999999999997,
+  "std_available_c": 8.3136,
+  "rx_first": 1,
+  "rx_last": 1,
+  "rx_counter_changed": false,
+  "invalid_frames": 0,
+  "ready_occurrences": 0,
+  "passed": false,
+  "signal_stability_verified": false,
+  "calibration_verified": false
+}

@@ -483,3 +483,44 @@ profile 3 is still the last uploaded production image. USB is reported removed.
 Next: identify the available transistor and resistor/protection parts, then wire
 with power off for a bounded D7 on/off test. The [manual sound report](evidence/hardware-2026-12-05/buzzer-manual-sound-report.json)
 keeps this result separate from application-control validation.
+
+
+## LM35DZ stationary retest: 2026-12-05
+
+The owner requested repeating the temperature test and deferring buzzer driver
+work (supporting parts were reported available, without specific transistor
+identification). After instructions to reconnect LM35DZ, remove the buzzer and
+wait one minute hands off away from laptop exhaust, the owner confirmed ready.
+Actual wiring/voltage/ambient conditions were not independently measured.
+
+The unchanged temperature image was read for 60 seconds after settling. Of 120
+valid profile-3 frames, 98 contained available temperatures spanning 0.1..32.4 C
+and 22 reported temp=-1. The reported mean 19.663 C excludes those unavailable
+samples and is not a room-temperature estimate. States included AUTO and latched
+FAULT. There were no malformed frames or READY messages in this production
+window. This retest **failed** signal availability/stability; a previous isolated
+window's plausible values must not be generalized into a sensor pass.
+
+RX counter first/last: 1/1; changed during this window: False.
+
+A temporary standard Arduino analogRead(A0) comparison sketch was compiled
+(3800 bytes), but its upload lost synchronization and flash verification failed.
+A capture was mistakenly started before successful upload verification, then
+stopped; no valid comparison report was produced, and its data are excluded.
+No conclusion about the custom ADC driver versus analogRead follows from this
+attempt. The unchanged production temperature image was immediately restored;
+all 6402 bytes were written and verified using avrdude 7.1. No repository
+firmware was changed. The attempt and diagnostic source are retained for audit.
+
+The owner reported no multimeter. Next proposed control, only with USB removed:
+disconnect the LM35 and connect A0 directly to GND, then restore USB. Expected
+application behavior is unavailable temperature (-1) and FAULT after startup.
+This checks consistency with a grounded input; the current telemetry does not
+expose raw ADC counts, so temp=-1 alone cannot prove an exact ADC code of zero
+or calibrate the ADC. This control has not yet been executed. No additional
+heating test is requested at this stage.
+
+Reports: [60-second retest](evidence/hardware-2026-12-05/lm35-retest-baseline-report.json),
+[complete events](evidence/hardware-2026-12-05/lm35-retest-baseline-events.jsonl),
+[assessment](evidence/hardware-2026-12-05/lm35-retest-baseline-assessment.json),
+[aborted comparison and restoration](evidence/hardware-2026-12-05/lm35-analogread-attempt.json).

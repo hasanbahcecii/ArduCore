@@ -181,12 +181,12 @@
       "resolution": "Recorded failures separately; did not infer causality or declare general startup reliability."
     }
   ],
-  "current_firmware_profile": "temperature (3), unchanged standard production image",
+  "current_firmware_profile": "temperature (3), standard production image restored and all 6402 bytes verified",
   "distance_calibration_verified": false,
   "distance_thresholds_verified": false,
   "full_system_hardware_verified": false,
   "pending": [
-    "Buzzer audible output confirmed by owner. Identify transistor, base/gate resistor and any required protection diode before D7 on/off control; buzzer profile is compiled only.",
+    "LM35 retest failed signal availability/stability. With USB off, disconnect LM35 and connect A0 directly to GND for an expected-invalid-input control using unchanged temperature firmware. Multimeter unavailable; HC-SR04 and buzzer D7 control remain deferred.",
     "Physical near/far threshold sweep and latched-fault recovery.",
     "Temperature, buzzer, servo, power integrity, watchdog and final integrated system tests."
   ],
@@ -791,7 +791,9 @@
     "lead_count": 2,
     "manufacturer_confirmed": false,
     "manual_power_rail_sound_test": "planned only: USB-off wiring, buzzer + to Uno 5V rail and other terminal to GND; briefly restore USB, listen, then remove USB. No GPIO current path or firmware control is tested.",
-    "sound_confirmation": "Owner heard continuous tone from 5V supply-rail test; no GPIO-control check."
+    "sound_confirmation": "Owner heard continuous tone from 5V supply-rail test; no GPIO-control check.",
+    "driver_control_deferred_by_user": true,
+    "supporting_parts_owner_reported_available": true
   },
   "buzzer_manual_sound_test": {
     "kind": "owner_observed_buzzer_supply_rail_test",
@@ -807,5 +809,87 @@
     "sound_level_frequency_current_measured": false,
     "full_system_verified": false,
     "report": "buzzer-manual-sound-report.json"
+  },
+  "lm35_stationary_retest": {
+    "kind": "physical_lm35dz_retest_stationary_baseline",
+    "started_utc": "2026-12-04T22:50:38.224894+00:00",
+    "user_setup": "User confirmed LM35DZ connected after USB-off instruction: flat marked face forward/leads down, pin1=5V,pin2=A0,pin3=GND; HC-SR04 removed. Not independently measured.",
+    "expected_profile": 3,
+    "commands_sent": 0,
+    "dtr": false,
+    "rts": false,
+    "settle_seconds": 3,
+    "observation_seconds": 60,
+    "calibration_verified": false,
+    "reference_temperature_available": false,
+    "thermal_threshold_transition_verified": false,
+    "firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
+    "manual_setup": "User confirmed readiness after reconnecting LM35DZ, removing buzzer, and waiting one minute hands off away from laptop warm exhaust; physical conditions not independently measured.",
+    "os_tty_exclusive": true,
+    "observation_complete": true,
+    "samples": 120,
+    "valid_temperature_samples": 98,
+    "temperature_min_c": 0.1,
+    "temperature_max_c": 32.4,
+    "temperature_mean_c": 19.663,
+    "states": [
+      1,
+      4
+    ],
+    "invalid_events": 0,
+    "startup_banner_occurrences_after_settle": 0,
+    "serial_bytes_read": 14421,
+    "last_telemetry": {
+      "state": 4,
+      "dist": -1.0,
+      "temp": 18.3,
+      "alarm": true,
+      "profile": 3,
+      "rx_errors": 1,
+      "tx_dropped": 0,
+      "rejected": 0,
+      "reset_flags": 0
+    },
+    "elapsed_seconds": 60.013,
+    "finished_utc": "2026-12-04T22:51:41.253280+00:00",
+    "stream_clean": false,
+    "all_temperature_readings_available": false,
+    "status": "failed",
+    "assessment": {
+      "samples": 120,
+      "available_readings": 98,
+      "unavailable_readings": 22,
+      "mean_excludes_unavailable": true,
+      "median_available_c": 20.299999999999997,
+      "std_available_c": 8.3136,
+      "rx_first": 1,
+      "rx_last": 1,
+      "rx_counter_changed": false,
+      "invalid_frames": 0,
+      "ready_occurrences": 0,
+      "passed": false,
+      "signal_stability_verified": false,
+      "calibration_verified": false
+    },
+    "report": "lm35-retest-baseline-report.json",
+    "events": "lm35-retest-baseline-events.jsonl",
+    "events_sha256": "84c835dbddaed17aab73c2aaa90dec146a5b093db7c65a8f7312733f4636c2a4"
+  },
+  "lm35_analogread_attempt": {
+    "kind": "standard_analogread_comparison_attempt",
+    "compiled_bytes": 3800,
+    "firmware_hex_sha256": "25f8cce884a6651c56eda9c4e16ffa2ace2c6dfab8d6f1bbb2927ba3252408aa",
+    "upload_verified": false,
+    "upload_failure": "Programming/verification lost synchronization; no valid comparison may be inferred.",
+    "comparison_valid": false,
+    "capture_started_in_error_after_failed_upload": true,
+    "capture_disposition": "Stopped; incomplete/unverified capture excluded from conclusions.",
+    "production_restored": true,
+    "production_verified_bytes": 6402,
+    "production_firmware_hex_sha256": "531eee527498b32f38811d57b33457539b51315d72ea7b7c606049d53e5a75bc",
+    "repository_firmware_modified": false
+  },
+  "measurement_tools_owner_reported": {
+    "multimeter_available": false
   }
 }
