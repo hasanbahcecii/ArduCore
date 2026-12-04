@@ -1,0 +1,41 @@
+{
+  "kind": "physical_hcsr04_three_wire_echo_disconnected",
+  "started_utc": "2026-12-04T21:54:58.960264+00:00",
+  "user_setup": "User confirmed VCC=5V, GND=GND, TRIG=D4; ECHO remains disconnected after USB-off wiring change",
+  "expected_profile": 2,
+  "expected_state_after_startup": 4,
+  "expected_distance": -1,
+  "commands_sent": 0,
+  "dtr": false,
+  "rts": false,
+  "control_lines_changed_after_open": false,
+  "settle_seconds": 3,
+  "observation_seconds": 30,
+  "firmware_hex_sha256": "fd98c1acf52385c50bd91e771f9ddd97e05a1b23158486dea7a7e058df59ae38",
+  "hardware_accuracy_verified": false,
+  "observation_complete": true,
+  "samples": 57,
+  "invalid_events": 2,
+  "startup_banner_occurrences_after_settle": 2,
+  "serial_bytes_read": 6968,
+  "elapsed_seconds": 30.046,
+  "states": [
+    1,
+    4
+  ],
+  "last_telemetry": {
+    "state": 4,
+    "dist": -1.0,
+    "temp": -1.0,
+    "alarm": true,
+    "profile": 2,
+    "rx_errors": 0,
+    "tx_dropped": 0,
+    "rejected": 0,
+    "reset_flags": 0
+  },
+  "finished_utc": "2026-12-04T21:55:32.023214+00:00",
+  "expected_missing_sensor_fault_observed": false,
+  "stream_clean": false,
+  "status": "failed"
+}

@@ -204,7 +204,8 @@ firmware root cause or certify long-term stability.
 
 Next isolation setup, only with USB power disconnected: connect HC-SR04 VCC to
 5V, GND to GND and TRIG to D4, leaving ECHO disconnected. Compare this condition
-before restoring the ECHO-to-D6 connection; no such three-wire test has yet run.
+before restoring the ECHO-to-D6 connection. The subsequent three-wire result
+is recorded below.
 
 The board now contains distance profile 2. Sensor accuracy, a real unplug/recovery
 transition in one persistent session and full-system operation remain unverified.
@@ -212,3 +213,23 @@ Reports and complete events: [USB-only UART](evidence/hardware-2026-12-05/bare-u
 [UART events](evidence/hardware-2026-12-05/bare-uart-events.jsonl),
 [USB-only distance](evidence/hardware-2026-12-05/bare-distance-report.json),
 [distance events](evidence/hardware-2026-12-05/bare-distance-events.jsonl).
+
+
+## Three-wire HC-SR04 isolation: 2026-12-05
+
+After the instructed USB-off change, the owner confirmed ready with HC-SR04
+VCC=5V, GND=GND and TRIG=D4; ECHO remained disconnected. Wiring was not independently
+measured. The already verified distance profile 2 was retained. A three-second
+settle preceded a 30-second read with no commands or control-line changes after
+opening. Missing echo is expected to retain FAULT/alarm=true/dist=-1; it is not
+an actual distance measurement or a sensor-disconnect transition test.
+
+Result: **failed**; 57 valid samples, 2 malformed events and 2 READY banners after
+settling. Stream clean: False; expected missing-echo FAULT throughout: False.
+
+The fault cannot be attributed only to an attached ECHO line by this observation.
+Supply/TRIG wiring and reset behavior remain to be isolated. Reconnecting ECHO
+or declaring sensor stability is deferred.
+
+The board still contains distance profile 2. See the [three-wire report](evidence/hardware-2026-12-05/three-wire-report.json)
+and complete [events](evidence/hardware-2026-12-05/three-wire-events.jsonl).
