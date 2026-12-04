@@ -1,0 +1,12 @@
+{
+  "strict_capture_status": "failed",
+  "frame_stream_valid": true,
+  "rx_errors_first": 1,
+  "rx_errors_last": 1,
+  "rx_errors_changed_during_window": false,
+  "tx_drop_values": [
+    0
+  ],
+  "calibration_verified": false,
+  "signal_stability_verified": false
+}

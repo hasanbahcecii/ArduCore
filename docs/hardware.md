@@ -324,3 +324,33 @@ Restore USB only after wiring. The already verified standard temperature profile
 3 remains on the board. Identification and wiring instructions are preparation;
 no connected LM35 sample or physical temperature accuracy has yet been verified.
 Source: [TI LM35 datasheet, pin configuration](https://www.ti.com/lit/ds/symlink/lm35.pdf#page=3).
+
+
+## Initial LM35DZ observation: 2026-12-05
+
+The owner confirmed ready after the LM35DZ wiring instruction and HC-SR04
+removal. This was not an independently measured pin/voltage inspection. The
+unchanged temperature profile 3 (6402 bytes, flash previously verified) was read
+at 9600 baud for 30 seconds after a three-second settle. DTR/RTS remained false,
+no serial commands were sent, and Linux TIOCEXCL excluded new ordinary-user
+opens during the recorded window. Distances must stay unavailable (-1).
+
+Result: **failed**; 60 valid telemetry samples, 60 available temperature readings,
+0 malformed events and 0 READY banners after settling. Stream clean: False.
+
+Reported temperature: 18.6..31.2 C (mean 23.782 C); observed states: [1].
+
+No full sensor pass is declared. In this run, all 60 frames were valid and no
+READY message appeared, but the strict zero-counter check failed because RX
+errors were already 1 in the first sample and remained 1 throughout; TX drops
+were zero. No new RX-counter increment was observed, and the earlier error's
+cause/timing is unknown. This does not justify reporting zero lifetime RX errors.
+The 18.6..31.2 C spread is substantial; no controlled stimulus or reference
+measurement was available, so accuracy, wiring integrity and signal stability
+are not proven. A gentle finger-warming response is the next separate check.
+The [derived assessment](evidence/hardware-2026-12-05/lm35-initial-assessment.json)
+keeps these conclusions separate from the unmodified failed strict capture report.
+
+Reports and complete events: [LM35 initial report](evidence/hardware-2026-12-05/lm35-initial-report.json)
+and [event log](evidence/hardware-2026-12-05/lm35-initial-events.jsonl).
+HC-SR04 remains deferred at the owner's request; this test does not resume it.
